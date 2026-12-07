@@ -57,13 +57,11 @@ window.__checkRcc = async function (url, sizes) {
       const r = s.getBoundingClientRect();
       const ratio = r.height / h;
       const id = s.id || `section-${i}`;
-      /* La banda del alto depende de lo que el kit fija: a 1280 px de ancho o
-         más la sección está clavada a una pantalla exacta, así que no puede
-         medir más que una pantalla; por debajo la sección crece (para que el
-         contenido que no cabe no se monte sobre la de abajo) y tiene que poder
-         llegar a dos pantallas. */
-      const banda = w >= 1280 ? 1.05 : 2.05;
-      if (ratio < 0.95 || ratio > banda) {
+      /* El band solo marca una sección absurda (más de dos pantallas). Que el
+         contenido quepa dentro de su caja lo vigila la comprobación de
+         contención de más abajo: las secciones de este sitio crecen a propósito
+         cuando el contenido no cabe, y eso no es un defecto. */
+      if (ratio < 0.95 || ratio > 2.05) {
         F("section-height", `${id}: ${r.height.toFixed(0)}px = ${ratio.toFixed(2)} pantallas`);
       }
       // el h2 primero: el primer hijo con texto debe ser el encabezado

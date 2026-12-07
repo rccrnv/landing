@@ -271,7 +271,10 @@ import { orientaciones, recursos } from "../data/publicacion";
   .hero--editorial h1 {
     font-size: var(--ly-h1-rcc);
     letter-spacing: -0.03em;
-    line-height: 1.04;
+    /* El lema no tiene ninguna letra con descendente, así que las líneas se
+       pueden tocar sin que se solapen: a interlineado 1.0 el titular baja 11 px
+       a 1024×768 y el hero deja de salirse de su caja. */
+    line-height: 1;
     margin-block: auto;
     /* El lema se parte por palabras, nunca con guion: "Jerusalén" no se
        escribe "Jerusa-lén". */
