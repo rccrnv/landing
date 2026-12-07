@@ -22,12 +22,12 @@ Seis pantallas, una por bloque:
 
 | # | Bloque | Contenido |
 |---|---|---|
-| 1 | Hero | Tipográfico, sin fotografía. El h1 y el dato duro; los hechos de la red al pie |
+| 1 | Hero | Tipográfico, sin fotografía. El lema del ciclo (Sal 147,12) en el titular; los hechos de la red al pie |
 | 2 | Servicios | Los cuatro servicios nacionales, dos por fila, numerados 01—04 |
 | 3 | Guía de servicio | El enunciado (el momento de la página) y las cinco orientaciones |
-| 4 | Áreas | Las seis áreas de servicio en tres columnas |
-| 5 | Recursos | Lo que la red publica, en cuatro columnas |
-| 6 | Cierre | `footer.closing`: la llamada, los enlaces y la fila legal |
+| 4 | Organización | La cadena de seis niveles, quién coordina y las ocho áreas de servicio |
+| 5 | Zonas | Las cinco zonas y, a la derecha, lo que la red publica |
+| 6 | Cierre | `footer.closing`: la llamada, los dos correos del área de medios, los tres canales y la fila legal |
 
 ## Sistema de diseño
 
@@ -93,6 +93,18 @@ elementos fijos y tamaño de toque.
 npm run dev                      # en una terminal
 # en otra: abrir el navegador y correr tools/run-check.js sobre el arnés
 ```
+
+## Publicación
+
+El sitio va a **`rccrnv.com`**, que es el dominio de la organización (el mismo
+del correo oficial `medios@rccrnv.com`). El hosting ya está pagado y responde,
+pero sirve la página de vacío por defecto de cPanel: falta subir el build.
+
+El build es estático y sale con rutas relativas, así que funciona en la raíz
+del dominio sin tocar nada. El paso a paso —construir, pasar las cuatro
+puertas, subir a `public_html` y comprobar— está en
+[`docs/runbook-publicacion.md`](./docs/runbook-publicacion.md), con lo que
+falta pedir (las credenciales del hosting, que no están en este repo).
 
 ## Pendiente
 
