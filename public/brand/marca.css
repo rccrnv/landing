@@ -1,0 +1,209 @@
+/* ============================================================================
+   RCCRNV — Capa de marca sobre el sistema del kit (taste-skill)
+   ============================================================================
+   Orden de cascada:
+     1. /assets/system.css   → el sistema (grid, escala, botones, nav, footer)
+     2. /assets/layout/layout.css
+     3. /assets/motion/motion.css
+     4. /assets/ui/cards.css
+     5. /assets/icons/icon.css
+     6. /src/styles/tokens.css  ← ESTE ARCHIVO (la marca)
+
+   Este archivo no reescribe el sistema: lo alimenta con los valores de la
+   marca. La marca manda sobre cualquier valor por defecto del kit.
+
+   Manual de identidad, pág. 8 (intocable):
+     --marca-azul #0003d6 · --marca-rojo #e9052a · --marca-amarillo #fdde00
+     --marca-blanco #ffffff
+   Manual de identidad, pág. 9: Montserrat.
+   Manual de identidad, pág. 11: prohibitions sobre el logo.
+
+   Feedback de Esther (RCC Maracaibo, 5/12/26): la interfaz es neutra; el
+   tricolor aparece como pincelada, no como sistema. Ver DESIGN.md.
+   ========================================================================= */
+
+/* ── 1. Color de marca ─────────────────────────────────────────────────────
+   Única fuente de los hex de marca. Ningún componente escribe un hex. */
+:root {
+  --marca-azul: #0003d6;
+  --marca-rojo: #e9052a;
+  --marca-amarillo: #fdde00;
+  --marca-blanco: #ffffff;
+
+  /* Derivados para hover y bordes. Nunca se usan como acento de texto
+     salvo el azul. */
+  --azul-700: #0000a8;
+  --azul-500: #0003d6;
+  --azul-300: #4d50e6;
+
+  --rojo-600: #c10423;
+
+  --amarillo-300: #ffe766;
+  --amarillo-600: #d9bd00;
+}
+
+/* ── 2. Paleta de la página ────────────────────────────────────────────────
+   90-95% neutra. Un solo acento: el azul de marca (13.1:1 sobre blanco).
+   El amarillo (1.4:1 sobre blanco) y el rojo (4.6:1) no son color de texto:
+   son pinceladas. */
+:root {
+  --p-bg: #ffffff;
+  --p-surface: #f7f7fb;
+  --p-ink: #0b0c1e;
+  --p-muted: #5b5f7d;
+  --p-accent: #0003d6;
+  --p-accent-ink: #ffffff;
+  --p-action: #0003d6;
+  --p-action-ink: #ffffff;
+
+  /* El pie oscuro invierte el ground: la tinta casi negra, nunca #000. */
+  --p-inv-bg: #0b0c1e;
+  --p-inv-surface: #18192b;
+  --p-inv-ink: #ffffff;
+  --p-inv-muted: #9798a2;
+  --p-inv-accent: #ffffff;
+  --p-inv-accent-ink: #0b0c1e;
+  --p-inv-action: #ffffff;
+  --p-inv-action-ink: #0b0c1e;
+}
+
+/* ── 3. Tipografía ─────────────────────────────────────────────────────────
+   Montserrat (manual de identidad, pág. 9), servida localmente.
+   Titulares en 400; el tamaño y el tracking llevan la jerarquía, nunca la
+   negrita. Solo 400 y 500 en el texto. */
+@font-face {
+  font-family: "Montserrat";
+  src: url("/brand/Montserrat-Variable.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+}
+
+/* Montserrat es más ancha que la grotesk de referencia del kit: sin este
+   ajuste el h1 del hero baja a 4 líneas a 1024 y desborda la primera
+   pantalla en el teléfono. 0.86 lo deja en 3 líneas en todos los anchos y
+   deja el hero exactamente en una pantalla a 390. */
+:root {
+  --ly-scale: 0.86;
+}
+
+/* ── 4. Ritmo y forma ──────────────────────────────────────────────────────
+   Una sección por pantalla. Bordes iguales: el .wrap del kit ya mide
+   min(100% - 2 * var(--gut), 1280px). */
+:root {
+  --radius: soft;
+}
+
+/* ── 5. Las pinceladas del tricolor ─────────────────────────────────────────
+   Lo único que la marca añade a una página neutra: una marca mínima que
+   dice Venezuela sin gritarlo. Tres utilidades, tres tamaños distintos.
+
+   --pincela-amarillo y --pincela-rojo NUNCA son texto ni fondo de sección.
+   Solo marcas: 10-14px, sin palabra encima. */
+:root {
+  --pincela-amarillo: var(--marca-amarillo);
+  --pincela-rojo: var(--marca-rojo);
+  --pincela-azul: var(--marca-azul);
+}
+
+/* Una fila de tres cuadrados de 8px: la señal mínima del tricolor. */
+.pincela {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+.pincela > i {
+  display: block;
+  width: 8px;
+  height: 8px;
+}
+.pincela > i:nth-child(1) {
+  background: var(--pincela-azul);
+}
+.pincela > i:nth-child(2) {
+  background: var(--pincela-amarillo);
+}
+.pincela > i:nth-child(3) {
+  background: var(--pincela-rojo);
+}
+
+/* Una regla tricolor de 2px: la pincelada de mayor tamaño. */
+.regla-tricolor {
+  display: block;
+  height: 2px;
+  width: 56px;
+  background: linear-gradient(
+    to right,
+    var(--pincela-azul) 0 33.333%,
+    var(--pincela-amarillo) 33.333% 66.666%,
+    var(--pincela-rojo) 66.666% 100%
+  );
+}
+
+/* Un punto de marca junto a una etiqueta: la versión más discreta. */
+.punto {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pincela-amarillo);
+  flex: none;
+}
+.punto--rojo {
+  background: var(--pincela-rojo);
+}
+
+/* ── 6. Etiquetas de sección ───────────────────────────────────────────────
+   13px, peso 500, sentence case. Nunca mayúsculas trackeadas. */
+.t-label {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+/* ── 7. Ajustes sobre el kit ───────────────────────────────────────────────
+   El kit dibuja la etiqueta con uppercase y tracking amplio; la marca pide
+   sentence case. */
+.section-head .t-label,
+.t-label {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-weight: 500;
+  font-size: var(--t-label);
+}
+
+/* El numeral de sección (01, 02…) es el recurso que ordena la página:
+   va en el acento, en la misma caja, nunca con signo de exclamación. */
+.num {
+  font-variant-numeric: tabular-nums;
+  color: var(--action);
+  font-weight: 500;
+}
+
+/* ── 8. El logo ─────────────────────────────────────────────────────────────
+   El archivo oficial a color, sin tinta, sin texto agregado (manual, pág. 11). */
+.logo {
+  display: block;
+  height: 26px;
+  width: auto;
+}
+.logo--isotipo {
+  height: 44px;
+  width: auto;
+}
+
+/* ── 9. Momentos y fondos ───────────────────────────────────────────────────
+   La marca no usa fondos con gradiente ni efectos: la superficie es plana y
+   el único relieve es el aire. */
+.ground-brand {
+  --p-accent-ink: #ffffff;
+}

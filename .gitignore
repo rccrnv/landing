@@ -1,0 +1,30 @@
+# dependencias
+/node_modules
+
+# astro
+/dist
+/.astro
+/.output
+
+# entorno
+.env
+.env.*
+!.env.example
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# sistema
+.DS_Store
+*.tsbuildinfo
+
+# skills instaladas a nivel de proyecto (se reinstalan; ver README)
+.agents/
+.claude/
+.taste-skill/
+
+# caché de npm en el workspace (el sandbox no deja escribir en ~/.npm)
+.npm-cache/

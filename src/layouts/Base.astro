@@ -1,0 +1,62 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  /** El tipo de página que decide qué efectos y movimientos se permiten. */
+  pageType?: "service" | "product" | "place" | "software";
+  /** El logo horizontal del header: color o blanco. */
+  navTone?: "light" | "dark";
+  /** Ruta del favicon. */
+  favicon?: string;
+}
+
+const {
+  title,
+  description = "Renovación Carismática Red Nacional Venezuela: una red de grupos de oración en los 24 estados del país.",
+  pageType = "service",
+  favicon = "/brand/logo-isotipo.png",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" data-type={pageType} data-radius="soft" data-buttons="solid" data-motion>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="site-kind" content="other" />
+    <meta name="page-type" content={pageType} />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href={favicon} type="image/png" />
+
+    <!-- El kit del sistema, en el orden que exige la skill. -->
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/ui/cards.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/assets/icons/icon.css" />
+
+    <!-- La marca va después del kit: lo alimenta, no lo reescribe. -->
+    <link rel="stylesheet" href="/brand/marca.css" />
+
+    <!-- La entrada del hero: sus palabras esperan al motion.js. -->
+    <script is:inline>
+      document.documentElement.classList.add("m-enter");
+      setTimeout(() => document.documentElement.classList.add("m-enter-done"), 700);
+    </script>
+    <script is:inline>
+      document.documentElement.classList.add("mo-js");
+      setTimeout(() => document.documentElement.classList.add("mo-safe"), 2500);
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script type="module" src="/assets/system.js"></script>
+    <script type="module" src="/assets/motion/motion.js"></script>
+    <script type="module" src="/assets/layout/layout.js"></script>
+  </body>
+</html>

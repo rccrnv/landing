@@ -1,0 +1,122 @@
+---
+/**
+ * footer.closing: la última sección de la página, una sola pantalla.
+ * Row 1: el cierre (el h2 y la acción principal, la misma palabra del nav).
+ * Row 2: los enlaces y la fila legal, con la línea de créditos.
+ *
+ * Regla de contactos (house rule 9): sin número de registro, sin VAT, sin
+ * teléfono en formato real, sin postcode, sin coordenadas. La dirección es
+ * calle y distrito solamente.
+ */
+interface Props {
+  /** La acción principal, escrita igual que en el nav y en el hero. */
+  cta?: string;
+  ctaHref?: string;
+}
+
+const {
+  cta = "Encuentra tu grupo",
+  ctaHref = "#contacto",
+} = Astro.props;
+
+const columnas = [
+  {
+    titulo: "La red",
+    enlaces: [
+      { label: "Servicios nacionales", href: "#servicios" },
+      { label: "Guía de servicio", href: "#guia" },
+      { label: "Áreas de servicio", href: "#areas" },
+      { label: "Recursos", href: "#recursos" },
+    ],
+  },
+  {
+    titulo: "Lo que publicamos",
+    enlaces: [
+      { label: "Orientaciones pastorales", href: "#recursos" },
+      { label: "Materiales formativos", href: "#recursos" },
+      { label: "Biblioteca", href: "#recursos" },
+      { label: "Radio RCC", href: "#recursos" },
+    ],
+  },
+];
+---
+
+<footer class="footer closing" id="contacto" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Encuentra el grupo de oración más cercano</h2>
+        <p>Escríbenos con tu ciudad y te orientamos.</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href={ctaHref}>
+        {cta}
+        <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+          <path class="m-arrow__stem" d="M1 6h8"></path>
+          <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
+        </svg>
+      </a>
+    </div>
+
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">
+            <img
+              class="logo"
+              src="/brand/logo-horizontal.png"
+              alt="Renovación Carismática Red Nacional Venezuela"
+              width={168}
+              height={34}
+            />
+          </a>
+          <p class="footer__lede">
+            La Renovación Carismática Católica en Venezuela: grupos de oración en
+            los 24 estados.
+          </p>
+        </div>
+
+        {
+          columnas.map((col) => (
+            <div class="span-4 footer__col">
+              <h3>{col.titulo}</h3>
+              <ul>
+                {col.enlaces.map((e) => (
+                  <li>
+                    <a href={e.href}>{e.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="footer__legal">
+        <span>
+          &copy; {new Date().getFullYear()} Renovación Carismática Red Nacional
+          Venezuela
+        </span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .logo {
+    height: 26px;
+    width: auto;
+  }
+
+  /* El cierre nunca se solapa. El kit le da al .closing__cta el resto de la
+     pantalla y le deja encoger los hijos: si el contenido no cabe (una
+     pantalla baja como 1280x720), el botón queda aplastado sobre las
+     columnas de enlaces. Aquí el cierre crece en vez de apretar. */
+  footer.closing {
+    height: auto;
+    min-height: calc(var(--h, 1) * 100svh);
+  }
+  footer.closing > .wrap {
+    height: auto;
+    min-height: 0;
+  }
+</style>
