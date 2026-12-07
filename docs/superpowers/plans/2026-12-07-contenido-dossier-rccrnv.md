@@ -210,7 +210,8 @@ git commit -m "Herramienta: comprobación de los datos contra el dossier"
 - Create: `src/data/red.ts`
 - Create: `src/data/lema.ts`
 - Create: `src/data/publicacion.ts`
-- Delete: `src/data/copy.ts`
+- Modify: `src/pages/index.astro` (imports) · `src/layouts/Base.astro` (descripción) · `src/components/SiteFooter.astro` (lede)
+- Modify: `src/data/copy.ts` (solo el comentario de la cabecera; el módulo se borra en la Task 5)
 
 **Interfaces:**
 - Consumes: nada (es la fuente de los datos).
