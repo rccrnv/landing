@@ -22,7 +22,7 @@ const ok = (cond, msg) => {
 /* ── 1. Los hechos del hero: los tres verificados ───────────────────────── */
 ok(datos.length === 3, `datos: hay ${datos.length}, deben ser 3`);
 ok(datos[0]?.valor === "5", "datos[0] debe ser el número de zonas (5)");
-ok(datos[1]?.valor === "14", "datos[1] debe ser el número de áreas de servicio (14)");
+ok(datos[1]?.valor === "8", "datos[1] debe ser el número de áreas de servicio (8)");
 ok(datos[2]?.valor === "1973", "datos[2] debe ser el año de llegada a Venezuela (1973)");
 
 /* ── 2. Las zonas: cinco, sin ciudades ──────────────────────────────────── */
@@ -32,11 +32,25 @@ ok(
   "zonas: ninguna lleva ciudad (las sedes alternan según la actividad)"
 );
 
-/* ── 3. Las áreas: catorce, con su nombre propio ─────────────────────────── */
-ok(areas.length === 14, `areas: hay ${areas.length}, deben ser 14`);
+/* ── 3. Las áreas: ocho, con su nombre propio ─────────────────────────────── */
+/* La lista oficial, tal como la confirmó la organización el 7/12/26. Se fija
+   entera (nombres y orden) para que no vuelva a colarse ni una actividad de la
+   agenda 2025 —«Sanación y Liberación», «Diakonía», «Koinonia», «Parresía»,
+   «M.C.S.»— como si fuera un área. */
+const AREAS_OFICIALES = [
+  "Juvenil",
+  "Infantil",
+  "Medios de Comunicación",
+  "Misión Biblia y Catequesis",
+  "Familia",
+  "Comunidades",
+  "Social",
+  "Vocacional",
+];
+ok(areas.length === 8, `areas: hay ${areas.length}, deben ser 8`);
 ok(
-  areas.some((a) => /MBC/.test(a.titulo)),
-  "areas: debe estar «MBC — Escuelas de Formación «Pablo»»"
+  areas.map((a) => a.titulo).join(" | ") === AREAS_OFICIALES.join(" | "),
+  `areas: la lista no es la oficial: ${areas.map((a) => a.titulo).join(" · ")}`
 );
 
 /* ── 4. La cadena: seis niveles numerados 01..06 ─────────────────────────── */

@@ -8,6 +8,18 @@
 
 **Tech Stack:** Astro 5.18.2 · TypeScript · CSS con el kit de `design-taste-frontend` (`public/assets/`) y la capa de marca (`public/brand/marca.css`) · Node 24 (importa `.ts` directamente) · arnés propio en `tools/`.
 
+> **Corrección del 7/12/26 — las áreas son ocho, no catorce.** La organización
+> confirmó la lista oficial de áreas de servicio: Juvenil · Infantil · Medios de
+> Comunicación · Misión Biblia y Catequesis · Familia · Comunidades · Social ·
+> Vocacional. Lo que este plan contaba como catorce áreas eran los nombres de la
+> agenda nacional 2025 del dossier §3.9, que son **actividades y programas**
+> («Sanación y Liberación», «Diakonía», «Koinonia», «Parresía», «Escuelas de
+> Formación «Pablo»», «M.C.S.»), más un duplicado: «Comunicación» y «Medios de
+> Comunicación» son la misma área. Cambia el módulo `areas` de `src/data/red.ts`,
+> el «8» del hero, el título de la banda, el guard de `tools/check-datos.mjs` (que
+> ahora fija la lista entera, nombres y orden) y las menciones de este plan y del
+> spec. Cierra además el punto P2.
+
 ## Global Constraints
 
 Copiados literalmente del spec (`docs/superpowers/specs/2026-12-07-contenido-dossier-rccrnv-design.md`):
@@ -84,7 +96,7 @@ const ok = (cond, msg) => {
 /* ── 1. Los hechos del hero: los tres verificados ───────────────────────── */
 ok(datos.length === 3, `datos: hay ${datos.length}, deben ser 3`);
 ok(datos[0]?.valor === "5", "datos[0] debe ser el número de zonas (5)");
-ok(datos[1]?.valor === "14", "datos[1] debe ser el número de áreas de servicio (14)");
+ok(datos[1]?.valor === "8", "datos[1] debe ser el número de áreas de servicio (8)");
 ok(datos[2]?.valor === "1973", "datos[2] debe ser el año de llegada a Venezuela (1973)");
 
 /* ── 2. Las zonas: cinco, sin ciudades ──────────────────────────────────── */
@@ -94,11 +106,11 @@ ok(
   "zonas: ninguna lleva ciudad (las sedes alternan según la actividad)"
 );
 
-/* ── 3. Las áreas: catorce, con su nombre propio ─────────────────────────── */
-ok(areas.length === 14, `areas: hay ${areas.length}, deben ser 14`);
+/* ── 3. Las áreas: ocho, con su nombre propio ────────────────────────────── */
+ok(areas.length === 8, `areas: hay ${areas.length}, deben ser 8`);
 ok(
-  areas.some((a) => /MBC/.test(a.titulo)),
-  "areas: debe estar «MBC — Escuelas de Formación «Pablo»»"
+  areas.map((a) => a.titulo).join(" | ") === AREAS_OFICIALES.join(" | "),
+  "areas: la lista no es la oficial"
 );
 
 /* ── 4. La cadena: seis niveles numerados 01..06 ─────────────────────────── */
@@ -243,7 +255,7 @@ git commit -m "Herramienta: comprobación de los datos contra el dossier"
 /** Los tres hechos del hero: alcance, áreas y desde cuándo. */
 export const datos = [
   { etiqueta: "Zonas", valor: "5" },
-  { etiqueta: "Áreas de servicio", valor: "14" },
+  { etiqueta: "Áreas de servicio", valor: "8" },
   { etiqueta: "En Venezuela desde", valor: "1973" },
 ];
 
@@ -295,25 +307,21 @@ export const zonas = [
 ];
 
 /**
- * Los catorce nombres de área de servicio (dossier §3.9, agenda nacional 2025).
- * «Comunicación» y «Medios de Comunicación» figuran por separado en la fuente y
- * «M.C.S.» no está desplegada en ninguna: se muestran tal cual (spec, P2).
+ * Los ocho nombres de área de servicio.
+ *
+ * Es la lista oficial de la organización (confirmada el 7/12/26). Sustituye a la
+ * lectura que se había hecho del dossier §3.9: allí se contó con los nombres de
+ * la agenda nacional 2025, que son actividades y programas, no áreas.
  */
 export const areas = [
   { titulo: "Juvenil" },
+  { titulo: "Infantil" },
+  { titulo: "Medios de Comunicación" },
+  { titulo: "Misión Biblia y Catequesis" },
   { titulo: "Familia" },
   { titulo: "Comunidades" },
-  { titulo: "Comunicación" },
   { titulo: "Social" },
   { titulo: "Vocacional" },
-  { titulo: "Infantil" },
-  { titulo: "MBC — Escuelas de Formación «Pablo»" },
-  { titulo: "Sanación y Liberación" },
-  { titulo: "M.C.S." },
-  { titulo: "Diakonía" },
-  { titulo: "Koinonia" },
-  { titulo: "Medios de Comunicación" },
-  { titulo: "Parresía" },
 ];
 
 /**
@@ -651,7 +659,7 @@ por:
 
 Los `datos` ya vienen del módulo nuevo (Task 2), así que el bloque del hero **no
 cambia**: sigue siendo el `<dl class="hero__facts hero__facts--col span-5 start-8">`
-que mapea `datos`. Lo que cambia es lo que dice: ahora muestra 5 zonas, 14 áreas
+que mapea `datos`. Lo que cambia es lo que dice: ahora muestra 5 zonas, 8 áreas
 y 1973.
 
 Confirma que el bloque sigue siendo este y que no queda ninguna copia a mano:
@@ -696,7 +704,7 @@ git commit -m "Hero: los hechos verificados de la red y el lema desde un solo m�
 Primero, en `src/pages/index.astro`, amplía el import de `../data/red` **con un
 alias**. La razón: la sección `#areas` que sigue en pantalla (la que se
 sustituye en la Task 5) usa todavía las seis áreas antiguas con su texto, que
-vienen de `../data/copy`; las catorce de la banda nueva vienen de `../data/red`.
+vienen de `../data/copy`; las ocho de la banda nueva vienen de `../data/red`.
 
 ```ts
 import { datos, servicios, estructura, areas as areasServicio } from "../data/red";
@@ -704,7 +712,7 @@ import { orientaciones, recursos } from "../data/publicacion";
 import { areas } from "../data/copy";
 ```
 
-Las catorce áreas de la banda se leen con `areasServicio`. En la Task 5, cuando
+Las ocho áreas de la banda se leen con `areasServicio`. En la Task 5, cuando
 la sección de áreas desaparezca, el alias sobra: el import vuelve a ser `areas`
 a secas.
 
@@ -715,7 +723,7 @@ de la guía (`id="guia"`) y antes de la sección de áreas, inserta:
     <!-- ═══ ORGANIZACIÓN ═══
          La cadena real de la red: grupo, parroquia, zona, comité nacional y
          los asesores que guían. Seis niveles con el mismo bloque de la página,
-         y debajo quién coordina y las catorce áreas. -->
+         y debajo quién coordina y las ocho áreas. -->
     <section class="section" id="organizacion" aria-labelledby="organizacion-h">
       <div class="wrap">
         <div class="section-head">
@@ -747,7 +755,7 @@ de la guía (`id="guia"`) y antes de la sección de áreas, inserta:
         </p>
 
         <div class="areas-banda">
-          <h3 class="sub">Catorce áreas de servicio</h3>
+          <h3 class="sub">Ocho áreas de servicio</h3>
           <ul class="areas areas--linea">
             {
               areasServicio.map((a) => (
@@ -824,7 +832,7 @@ Añade al `<style>` de `src/pages/index.astro`, después del bloque de la guía:
     font-weight: 500;
     color: var(--action);
   }
-  /* La banda de las catorce áreas: el bloque que la sostiene. */
+  /* La banda de las ocho áreas: el bloque que la sostiene. */
   .areas-banda {
     margin-top: var(--s-6);
   }
@@ -881,8 +889,8 @@ pantalla), baja en este orden: primero el `padding-block` de `.nivel`, de
 `--s-5` a `--s-4`; después, el `font-size` del texto de `.nivel p:last-child`, de
 `--t-body` a `--t-small`; después, pon los seis niveles en tres columnas
 (`grid-template-columns: repeat(3, minmax(0, 1fr))` en `.niveles`). Si con eso
-todavía no cabe, quita la banda de las catorce áreas (el `<div class="areas-banda">`),
-que es secundaria (spec, P3), y **avisa a August**: el «14» del hero depende de
+todavía no cabe, quita la banda de las ocho áreas (el `<div class="areas-banda">`),
+que es secundaria (spec, P3), y **avisa a August**: el «8» del hero depende de
 esa banda.
 
 > **Decisión de August, 7/12/26:** la banda **se queda**. La sección no cabía en
@@ -923,7 +931,7 @@ import { datos, servicios, estructura, areas, zonas } from "../data/red";
 ```
 
 (la línea `import { areas } from "../data/copy";` desaparece: a partir de aquí
-las áreas son las catorce del módulo nuevo).
+las áreas son las ocho del módulo nuevo).
 
 Y en la banda de la sección de organización, el alias se queda sin alias: donde
 decía `areasServicio.map` ahora dice `areas.map`.
@@ -1023,11 +1031,11 @@ Sustituye el bloque de estilos `.areas { … }`, `.area { … }`, `.area__n { �
   }
 ```
 
-> La banda de las catorce áreas de la Task 4 usa `.areas--linea`, una clase
+> La banda de las ocho áreas de la Task 4 usa `.areas--linea`, una clase
 > aparte: **no toques `.areas--linea`**. Pero las reglas de `.areas` que quedan
 > sueltas en las media queries (los `grid-template-columns` de 1279px, 767px y
 > 639px) se van con el bloque viejo: bórralas, o el navegador seguirá aplicando
-> una rejilla de tres columnas a la banda de las catorce áreas.
+> una rejilla de tres columnas a la banda de las ocho áreas.
 >
 > Ojo al orden: en la Task 4 el modificador `.areas--linea` quedó **después**
 > de `.areas` en la cascada, porque si no la rejilla de tres columnas del
@@ -1350,7 +1358,7 @@ rm tools/probe-areas.js
    así:
 
 ```css
-  /* La banda de las catorce áreas: una línea de nombres, sin cajas. */
+  /* La banda de las ocho áreas: una línea de nombres, sin cajas. */
 ```
 
 4. Y en el mismo archivo, la banda todavía lleva la clase `areas` de la sección
@@ -1398,10 +1406,10 @@ rm tools/probe-areas.js
 
 En `~/Dev/Obsidian/August/01 Proyectos/RCCRNV - Sitio web.md`:
 
-- En `## Estado`, cambia «Cinco pantallas: hero (premises + logo oficial + lema nacional), servicios, guía de servicio, áreas con recursos dentro y cierre.» por «Seis pantallas: hero (premisa + logo oficial + lema del ciclo), servicios, guía de servicio, organización (la cadena de la red y las catorce áreas), zonas con recursos dentro y cierre con los canales reales.»
-- Añade a `## Decisiones` una fila: `| 2026-12-07 | El contenido de la home sale del dossier verificado; fuera «24 estados» y «6 áreas» | El dossier no respalda esas dos cifras: los hechos son 5 zonas, 14 áreas y desde 1973 |`
+- En `## Estado`, cambia «Cinco pantallas: hero (premises + logo oficial + lema nacional), servicios, guía de servicio, áreas con recursos dentro y cierre.» por «Seis pantallas: hero (premisa + logo oficial + lema del ciclo), servicios, guía de servicio, organización (la cadena de la red y las ocho áreas), zonas con recursos dentro y cierre con los canales reales.»
+- Añade a `## Decisiones` una fila: `| 2026-12-07 | El contenido de la home sale del dossier verificado; fuera «24 estados» y «6 áreas» | El dossier no respalda esas dos cifras: los hechos son 5 zonas, 8 áreas y desde 1973 |`
 - Añade a `## Decisiones` una fila: `| 2026-12-07 | Fuera la pantalla del año (pilares y valores) | El lema del ciclo cambió en el ANASER 2026; ese documento pertenece al ciclo anterior |`
-- Añade a `## Registro`: `- 2026-12-07: home reconstruida con el contenido del dossier: sección de organización (cadena de seis niveles + las catorce áreas), sección de las cinco zonas, cierre con el correo y los tres canales reales, y `tools/check-datos.mjs` como comprobación de contenido contra el dossier.`
+- Añade a `## Registro`: `- 2026-12-07: home reconstruida con el contenido del dossier: sección de organización (cadena de seis niveles + las ocho áreas), sección de las cinco zonas, cierre con el correo y los tres canales reales, y `tools/check-datos.mjs` como comprobación de contenido contra el dossier.`
 - En `## Próximos pasos`, añade: `- [ ] Confirmar con la organización que `rcc.envenezuela@gmail.com` sigue vigente (spec P7).` y `- [ ] Confirmar los dos servicios del sitio viejo que el dossier no verifica: «Red de Intercesión Nacional» y «Servicio Nacional de Liberación» (spec P4).`
 
 - [ ] **Step 4: Actualiza la tabla de pendientes del spec**
@@ -1411,8 +1419,8 @@ tabla de §8 cambia en cuatro filas y gana una. Las filas P1, P6 y P7 se dejan
 como están salvo donde se dice lo contrario:
 
 ```markdown
-| P2 | «Comunicación» y «Medios de Comunicación» siguen figurando por separado y «M.C.S.» sin desplegar: la web los muestra tal cual, como ordena este spec | La organización |
-| P3 | La banda de las catorce áreas se ha implementado; se puede quitar (y con ella, el «14» del hero) | August |
+| P2 | **Cerrado el 7/12/26:** la organización confirmó que las áreas de servicio son ocho. No hay «Comunicación» duplicada, ni «M.C.S.» ni «Parresía» que desplegar | — |
+| P3 | La banda de las ocho áreas se ha implementado; se puede quitar (y con ella, el «8» del hero) | August |
 | P4 | «Red de Intercesión Nacional» y «Servicio Nacional de Liberación» vienen del sitio viejo y el dossier no los verifica: se mantienen | La organización |
 | P5 | La invitación de colaborador a `rccrnv/landing` sigue pendiente en la API (responde 404 al aceptarla): el repo está vacío y el build de la plataforma falla | August |
 | P7 | El correo `rcc.envenezuela@gmail.com` ya se publica, pero sin confirmar que siga vigente | La organización |
@@ -1451,7 +1459,7 @@ Captura a **1440×900** cada sección: `top` (el hero), `servicios`, `guia`,
 `organizacion`, `zonas` y `contacto` (el pie). Guárdalas en `docs/preview/` con
 el nombre de la sección y el tamaño (`zonas-1440x900.png`, y así), a escala real
 —sin reducir— y míralas: ninguna pantalla puede quedar con una franja vacía
-abajo, el bloque de las zonas debe leerse en grande, la banda de las catorce
+abajo, el bloque de las zonas debe leerse en grande, la banda de las ocho
 áreas tiene que verse en la pantalla de organización y el cierre debe mostrar
 «Escríbenos» con los tres canales debajo.
 

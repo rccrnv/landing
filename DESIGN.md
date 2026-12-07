@@ -158,8 +158,8 @@ concreta con su motivo. Si una regla y el código se contradicen, el código est
   <!-- taste-skill, house rule 9 -->
 
 - **Los servicios no son métricas.** En el pie del hero no se cuenta cuántos servicios
-  tiene la red: los datos que se cuentan son los de alcance (24 estados, 6 áreas de
-  servicio, 5 orientaciones pastorales). El número de servicios ya aparece en la
+  tiene la red: los datos que se cuentan son los de alcance (5 zonas, 8 áreas de
+  servicio, desde 1973). El número de servicios ya aparece en la
   sección que los explica.
   Por qué: la organización no quiere que el hero se lea como un tablero de métricas.
   <!-- 2026-12-07: "no coloques el servicio como métricas" -->

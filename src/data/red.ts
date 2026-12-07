@@ -2,8 +2,10 @@
  * La organización de la red: qué es y cómo está montada.
  *
  * Fuente: dossier «Renovación Carismática Católica en Venezuela» (2026-12-07),
- * §3.2 (órganos nacionales), §3.3 (liderazgo), §3.4 (zonas), §3.9 (áreas de
- * servicio) y §3.11 (relación con la jerarquía). La referencia de cada línea
+ * §3.2 (órganos nacionales), §3.3 (liderazgo), §3.4 (zonas) y §3.11 (relación
+ * con la jerarquía). La lista de áreas de servicio la confirmó la organización
+ * (8/12/26) y no viene del dossier: §3.9 contaba con los nombres de la agenda
+ * nacional 2025, que son actividades, no áreas. La referencia de cada línea
  * está en docs/superpowers/specs/2026-12-07-contenido-dossier-rccrnv-design.md.
  *
  * Regla: aquí no entra nada que el dossier no marque como verificado o que no
@@ -14,7 +16,7 @@
 /** Los tres hechos del hero: alcance, áreas y desde cuándo. */
 export const datos = [
   { etiqueta: "Zonas", valor: "5" },
-  { etiqueta: "Áreas de servicio", valor: "14" },
+  { etiqueta: "Áreas de servicio", valor: "8" },
   { etiqueta: "En Venezuela desde", valor: "1973" },
 ];
 
@@ -66,25 +68,24 @@ export const zonas = [
 ];
 
 /**
- * Los catorce nombres de área de servicio (dossier §3.9, agenda nacional 2025).
- * «Comunicación» y «Medios de Comunicación» figuran por separado en la fuente y
- * «M.C.S.» no está desplegada en ninguna: se muestran tal cual (spec, P2).
+ * Los ocho nombres de área de servicio.
+ *
+ * Es la lista oficial de la organización (confirmada el 7/12/26). Sustituye a la
+ * lectura que se había hecho del dossier §3.9: allí se contamos con los
+ * nombres de la agenda nacional 2025, que son actividades y programas
+ * («Sanación y Liberación», «Diakonía», «Koinonia», «Parresía», «Escuelas de
+ * Formación «Pablo»», «M.C.S.») y no áreas. «Comunicación» y «Medios de
+ * Comunicación» eran la misma área.
  */
 export const areas = [
   { titulo: "Juvenil" },
+  { titulo: "Infantil" },
+  { titulo: "Medios de Comunicación" },
+  { titulo: "Misión Biblia y Catequesis" },
   { titulo: "Familia" },
   { titulo: "Comunidades" },
-  { titulo: "Comunicación" },
   { titulo: "Social" },
   { titulo: "Vocacional" },
-  { titulo: "Infantil" },
-  { titulo: "MBC — Escuelas de Formación «Pablo»" },
-  { titulo: "Sanación y Liberación" },
-  { titulo: "M.C.S." },
-  { titulo: "Diakonía" },
-  { titulo: "Koinonia" },
-  { titulo: "Medios de Comunicación" },
-  { titulo: "Parresía" },
 ];
 
 /**

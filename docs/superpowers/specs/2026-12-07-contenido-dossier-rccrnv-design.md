@@ -11,7 +11,7 @@
 
 La home actual se montó con el copy del sitio viejo de la organización. El dossier
 (compilado hoy) trae el contenido que faltaba: la estructura real de la red, las
-cinco zonas, las catorce áreas y los canales oficiales. La web es además el
+cinco zonas, las ocho áreas y los canales oficiales. La web es además el
 **primer sitio institucional** de la organización: hasta hoy ningún dominio
 institucional resolvía (dossier §7).
 
@@ -33,8 +33,8 @@ Las tres consecuencias concretas:
 
 1. **Desaparece «24 estados».** No está en el dossier y Venezuela tiene 23
    estados más el Distrito Capital. En su lugar, los hechos del hero son
-   verificables: **5 zonas · 14 áreas de servicio · desde 1973**.
-2. **Desaparece «6 áreas de servicio».** La lista real tiene catorce, con nombre
+   verificables: **5 zonas · 8 áreas de servicio · desde 1973**.
+2. **Desaparece «6 áreas de servicio».** La lista real tiene ocho, con nombre
    propio; la de seis venía del sitio viejo.
 3. **El lema del hero se queda**: «Glorifica al Señor Jerusalén, a tu Dios alaba, oh
    Sión» (Sal 147,12) es el lema vigente desde el ANASER 2026 (decisión de August,
@@ -51,7 +51,7 @@ bloque de la página: filete de 1 px, número en el acento, título, texto.
 | 1 | Hero | — | Premisa «Renovación Carismática Católica · Red Nacional Venezuela», isotipo oficial con sombra, lema (Sal 147,12), lead, tres hechos | Dossier + decisión de August |
 | 2 | Servicios nacionales | `#servicios` | Los cuatro servicios, textos corregidos | 2 de 4 verificados (§3.2) |
 | 3 | Guía de servicio | `#guia` | La guía + las cinco orientaciones, con el momento del «orden» | Sitio viejo (sin cambios) |
-| 4 | **La organización** (nueva) | `#organizacion` | La cadena de los seis niveles + quién coordina + las catorce áreas | Dossier §3.2, §3.3, §3.9 y Anexo A |
+| 4 | **La organización** (nueva) | `#organizacion` | La cadena de los seis niveles + quién coordina + las ocho áreas | Dossier §3.2, §3.3 y Anexo A; lista de áreas confirmada por la organización (7/12/26) |
 | 5 | Zonas + recursos | `#zonas` | Cinco zonas (sin ciudades) + lo que la red publica | Dossier §3.4 |
 | 6 | Cierre | `#contacto` | «Encuentra tu grupo», correo y los tres canales | Dossier §3.7 |
 
@@ -88,16 +88,22 @@ bajo la guía de los obispos asesores.»
 > verificados (dossier §3.5 y §10.17). Se nombran los cargos, no las personas sin
 > fuente.
 
-Debajo de eso, la banda secundaria con los **catorce nombres de área de servicio**:
-Juvenil · Familia · Comunidades · Comunicación · Social · Vocacional · Infantil ·
-MBC — Escuelas de Formación «Pablo» · Sanación y Liberación · M.C.S. · Diakonía ·
-Koinonia · Medios de Comunicación · Parresía.
+Debajo de eso, la banda secundaria con los **ocho nombres de área de servicio**:
+Juvenil · Infantil · Medios de Comunicación · Misión Biblia y Catequesis · Familia ·
+Comunidades · Social · Vocacional.
 
-> **Puntos abiertos (P2 y P3).** (P2) La lista oficial trae «Comunicación» y
-> «Medios de Comunicación» por separado y la sigla «M.C.S.» sin desplegar: se
-> muestran tal cual, con nota en el spec, no se fusionan ni se inventan. (P3) Esta
-> banda es secundaria y **se puede quitar** si August prefiere solo la cadena; el
-> número «14» del hero depende de ella.
+> **Corrección del 7/12/26 (confirmación de la organización).** La lista oficial
+> tiene **ocho** áreas, no catorce. Lo que se había contado como áreas eran los
+> nombres de la agenda nacional 2025 del dossier §3.9, que son actividades y
+> programas —«Sanación y Liberación», «Diakonía», «Koinonia», «Parresía»,
+> «Escuelas de Formación «Pablo»», «M.C.S.»— más un duplicado: «Comunicación» y
+> «Medios de Comunicación» son la misma área. La lista de arriba es la que
+> confirmó la organización y la que fija `tools/check-datos.mjs`.
+>
+> **Puntos abiertos (P2 y P3).** (P2) Queda cerrado por la corrección: no hay
+> «Comunicación» duplicada, «M.C.S.» ni «Parresía» que desplegar. (P3) Esta banda
+> es secundaria y **se puede quitar** si August prefiere solo la cadena; el número
+> «8» del hero depende de ella.
 
 ### 3.2 Pantalla 5 — Zonas + recursos
 
@@ -151,12 +157,12 @@ numeración (`n`) para el bloque numerado de la página.
 // red.ts
 export const datos = [
   { etiqueta: "Zonas", valor: "5" },
-  { etiqueta: "Áreas de servicio", valor: "14" },
+  { etiqueta: "Áreas de servicio", valor: "8" },
   { etiqueta: "En Venezuela desde", valor: "1973" },
 ];
 export const servicios = [ { n, titulo, texto } ];        // 4
 export const zonas = [ { n, titulo } ];                    // 5, sin ciudad
-export const areas = [ { titulo } ];                       // 14
+export const areas = [ { titulo } ];                       // 8
 export const estructura = [ { n, titulo, texto } ];        // 6
 
 // lema.ts
@@ -204,8 +210,8 @@ export const lema = { texto: "«Glorifica al Señor Jerusalén, a tu Dios alaba,
 | # | Pendiente | Quién |
 |---|---|---|
 | P1 | ~~¿Los cuatro pilares siguen vigentes?~~ **Resuelto el 7/12/26**: no; la pantalla del año se retira y la home queda en seis pantallas | — |
-| P2 | «Comunicación» y «Medios de Comunicación» siguen figurando por separado y «M.C.S.» sin desplegar: la web los muestra tal cual, como ordena este spec | La organización |
-| P3 | La banda de las catorce áreas se ha implementado; se puede quitar (y con ella, el «14» del hero) | August |
+| P2 | **Resuelto el 7/12/26:** la organización confirmó que las áreas de servicio son **ocho**: Juvenil, Infantil, Medios de Comunicación, Misión Biblia y Catequesis, Familia, Comunidades, Social y Vocacional. No hay «Comunicación» duplicada, ni «M.C.S.» ni «Parresía» que desplegar | — |
+| P3 | La banda de las ocho áreas se ha implementado; se puede quitar (y con ella, el «8» del hero) | August |
 | P4 | «Red de Intercesión Nacional» y «Servicio Nacional de Liberación» vienen del sitio viejo y el dossier no los verifica: se mantienen | La organización |
 | P5 | La invitación de colaborador a `rccrnv/landing` sigue pendiente en la API (responde 404 al aceptarla): el repo está vacío y el build de la plataforma falla | August |
 | P6 | No hay dominio institucional: el destino (`rccrnv.com` está en un hosting vacío, `rccvenezuela.com` está en venta) se decide aparte | August |
