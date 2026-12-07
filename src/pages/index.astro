@@ -20,10 +20,9 @@
 import Base from "../layouts/Base.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import { datos, servicios, estructura, areas as areasServicio } from "../data/red";
+import { datos, servicios, estructura, areas, zonas } from "../data/red";
 import { lema } from "../data/lema";
 import { orientaciones, recursos } from "../data/publicacion";
-import { areas } from "../data/copy";
 ---
 
 <Base
@@ -198,7 +197,7 @@ import { areas } from "../data/copy";
           <h3 class="sub">Catorce áreas de servicio</h3>
           <ul class="areas areas--linea">
             {
-              areasServicio.map((a) => (
+              areas.map((a) => (
                 <li>{a.titulo}</li>
               ))
             }
@@ -207,32 +206,32 @@ import { areas } from "../data/copy";
       </div>
     </section>
 
-    <!-- ═══ ÁREAS Y RECURSOS ═══
-         Una pantalla: las áreas de servicio a la izquierda, lo que la red
-         publica a la derecha. Separación por aire y filete, nunca por una
-         regla entre secciones. -->
-    <section class="section" id="areas" aria-labelledby="areas-h">
+    <!-- ═══ ZONAS Y RECURSOS ═══
+         Las cinco zonas de la red, sin ciudades: las sedes documentadas son de
+         misiones y retiros concretos y alternan cada año. A la derecha, lo que
+         la red publica. -->
+    <section class="section" id="zonas" aria-labelledby="zonas-h">
       <div class="wrap">
         <div class="section-head">
-          <p class="t-label">Áreas de servicio y recursos</p>
-          <h2 id="areas-h">Dónde sirve la red y qué publica</h2>
+          <p class="t-label">Zonas</p>
+          <h2 id="zonas-h">Cinco zonas para todo el país</h2>
           <p>
-            Cada área tiene su responsable, su equipo y su forma de acompañar a
-            los grupos de su zona. La red publica además los materiales con los
-            que se forman los grupos y sus líderes.
+            La red se organiza en cinco zonas, cada una con su coordinador y sus
+            circunscripciones eclesiales. En cada zona se celebran los retiros,
+            las asambleas y la Misión Evangelizadora que la red realiza de forma
+            simultánea en todo el país.
           </p>
         </div>
 
         <div class="areas-grid">
           <div class="group">
-            <h3 class="sub">Seis áreas donde la red sirve</h3>
-            <ul class="areas">
+            <h3 class="sub">Las cinco zonas</h3>
+            <ul class="zonas">
               {
-                areas.map((a, i) => (
-                  <li class="area">
-                    <span class="area__n num t-label">{String(i + 1).padStart(2, "0")}</span>
-                    <h4>{a.titulo}</h4>
-                    <p>{a.texto}</p>
+                zonas.map((z) => (
+                  <li class="zona">
+                    <span class="zona__n num t-label">{z.n}</span>
+                    <h4>{z.titulo}</h4>
                   </li>
                 ))
               }
@@ -498,9 +497,9 @@ import { areas } from "../data/copy";
     margin-top: var(--s-6);
   }
 
-  /* ── Áreas y recursos ───────────────────────────────────────────────────
-     Dos columnas: las áreas a la izquierda (tres columnas de bloques), lo que
-     la red publica a la derecha. Sin caja: solo el aire y el filete. */
+  /* ── Zonas y recursos ───────────────────────────────────────────────────
+     Dos columnas: las zonas a la izquierda, lo que la red publica a la
+     derecha. Sin caja: solo el aire y el filete. */
   .areas-grid {
     display: grid;
     grid-template-columns: 7fr 5fr;
@@ -519,11 +518,37 @@ import { areas } from "../data/copy";
     line-height: 1.3;
     letter-spacing: -0.01em;
   }
-  .areas {
+  /* Las cinco zonas: los nombres en grande, uno por fila, con filete. Es el
+     bloque de la página, pero sin texto: el nombre de la zona es el bloque. */
+  .zonas {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--gutter);
+    grid-template-columns: 1fr;
     row-gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .zona {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    column-gap: var(--s-4);
+    align-items: baseline;
+    padding-block: var(--s-4);
+    border-top: 1px solid var(--line);
+  }
+  .zona__n {
+    grid-column: 1;
+    color: var(--action);
+    padding-top: 2px;
+  }
+  .zona h4 {
+    grid-column: 2;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--t-h3);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    hyphens: none;
   }
   /* La banda de las catorce áreas: una línea de nombres, sin cajas.
      Va después de `.areas` a propósito: la banda usa las dos clases y esta
@@ -541,34 +566,6 @@ import { areas } from "../data/copy";
   }
   .areas--linea li {
     min-width: 0;
-  }
-  .area {
-    display: grid;
-    grid-template-columns: 2.5rem 1fr;
-    column-gap: var(--s-4);
-    padding-block: var(--s-4);
-    border-top: 1px solid var(--line);
-  }
-  .area__n {
-    grid-column: 1;
-    grid-row: 1 / 3;
-    color: var(--action);
-    padding-top: 2px;
-  }
-  .area h4 {
-    grid-column: 2;
-    font-family: var(--font-display);
-    font-weight: var(--display-weight);
-    font-size: var(--t-card);
-    line-height: 1.35;
-    letter-spacing: -0.005em;
-    hyphens: none;
-  }
-  .area p:last-child {
-    grid-column: 2;
-    color: var(--muted);
-    font-size: var(--t-body);
-    line-height: 1.5;
   }
 
   /* ── Recursos ───────────────────────────────────────────────────────────
@@ -609,9 +606,6 @@ import { areas } from "../data/copy";
     .servicio {
       grid-column: span 6;
     }
-    .areas {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
     .recursos {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: var(--gutter);
@@ -638,15 +632,7 @@ import { areas } from "../data/copy";
     .recursos {
       grid-template-columns: 1fr;
     }
-    .areas {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
     .niveles {
-      grid-template-columns: 1fr;
-    }
-  }
-  @media (max-width: 639px) {
-    .areas {
       grid-template-columns: 1fr;
     }
   }
