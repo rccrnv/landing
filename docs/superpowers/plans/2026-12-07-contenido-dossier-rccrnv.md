@@ -1364,6 +1364,33 @@ rm tools/probe-areas.js
           <ul class="areas--linea">
 ```
 
+5. Y la regla que hace que las secciones crezcan cuando el contenido no cabe.
+   El kit fija cada sección a una pantalla exacta (`height: 100svh`) a partir de
+   1280 px de ancho, y **entre 640 y 1279 px las deja crecer** para que el
+   contenido no se solape con la sección siguiente. A 1280×720 —una pantalla
+   baja, muy común en un portátil— el contenido se salía encima de la sección
+   de abajo. Aplica el mismo patrón del kit a todos los anchos:
+
+```css
+  /* El kit deja que la sección crezca entre 640 y 1279 px; a partir de 1280 la
+     fija a una pantalla exacta, y el contenido que no cabe se sale encima de la
+     sección siguiente. Con una pantalla baja (1280×720, muy común en un
+     portátil) eso se ve. Aquí las secciones crecen siempre: si el contenido
+     cabe, la sección mide una pantalla exacta; si no cabe, crece, nunca se
+     solapa. Es el mismo patrón que el pie ya usa. El hero queda fuera: tiene
+     que medir la primera pantalla y solo la primera. */
+  main > :is(section, .section):not(.hero, .section--hero) {
+    height: auto;
+    min-height: calc(var(--h, 1) * 100svh);
+  }
+```
+
+> Con la regla puesta, la sección de zonas medía 951 px a 1440×900: su contenido
+> (759 px) no cabía en la caja de una pantalla (708 px). Se ajustó el
+> espaciado —el padding de los recursos, el aire del encabezado y la
+> separación de la banda— para que el contenido mida 703 px y la sección vuelva
+> a medir 900 px exactos.
+
 > Y comprueba que ninguna otra sonda apunte a una sección que ya no está:
 > `grep -rn "querySelector('#" tools/` no debe devolver `#areas`.
 
@@ -1420,10 +1447,18 @@ Expected: `"findings": []` en las cuatro medidas.
 
 - [ ] **Step 7: Capturas de las seis pantallas**
 
-Con `tools/shot-view.js` (que lee `window.__shot`), captura a 1280×720 cada
-sección: `top`, `servicios`, `guia`, `organizacion`, `zonas` y `contacto`.
-Guárdalas en `docs/preview/` y míralas: ninguna pantalla puede quedar con una
-franja vacía abajo y el bloque de las zonas debe leerse en grande.
+Captura a **1440×900** cada sección: `top` (el hero), `servicios`, `guia`,
+`organizacion`, `zonas` y `contacto` (el pie). Guárdalas en `docs/preview/` con
+el nombre de la sección y el tamaño (`zonas-1440x900.png`, y así), a escala real
+—sin reducir— y míralas: ninguna pantalla puede quedar con una franja vacía
+abajo, el bloque de las zonas debe leerse en grande, la banda de las catorce
+áreas tiene que verse en la pantalla de organización y el cierre debe mostrar
+«Escríbenos» con los tres canales debajo.
+
+> A 1440×900 es donde cada sección mide **una pantalla exacta**, así que es la
+> única medida en la que la captura de una pantalla entera es la captura de la
+> sección. A 1280×720 las secciones crecen (el contenido no cabe en una pantalla
+> tan baja) y la captura sale reducida o recortada.
 
 - [ ] **Step 8: Commit**
 
