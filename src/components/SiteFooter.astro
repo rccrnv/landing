@@ -8,16 +8,7 @@
  * teléfono en formato real, sin postcode, sin coordenadas. La dirección es
  * calle y distrito solamente.
  */
-interface Props {
-  /** La acción principal, escrita igual que en el nav y en el hero. */
-  cta?: string;
-  ctaHref?: string;
-}
-
-const {
-  cta = "Encuentra tu grupo",
-  ctaHref = "#contacto",
-} = Astro.props;
+import { canales, correo } from "../data/publicacion";
 
 const columnas = [
   {
@@ -25,8 +16,8 @@ const columnas = [
     enlaces: [
       { label: "Servicios nacionales", href: "#servicios" },
       { label: "Guía de servicio", href: "#guia" },
+      { label: "Organización", href: "#organizacion" },
       { label: "Zonas", href: "#zonas" },
-      { label: "Recursos", href: "#recursos" },
     ],
   },
   {
@@ -48,13 +39,25 @@ const columnas = [
         <h2 id="close-h">Encuentra el grupo de oración más cercano</h2>
         <p>Escríbenos con tu ciudad y te orientamos.</p>
       </div>
-      <a class="btn btn--primary btn--xl" href={ctaHref}>
-        {cta}
+      <a class="btn btn--primary btn--xl" href={`mailto:${correo}`}>
+        Escríbenos
         <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
           <path class="m-arrow__stem" d="M1 6h8"></path>
           <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
         </svg>
       </a>
+
+      <ul class="canales">
+        {
+          canales.map((c) => (
+            <li>
+              <a class="link" href={c.url} rel="me noopener">
+                {c.nombre}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
 
     <div class="closing__links">
@@ -64,7 +67,7 @@ const columnas = [
             <img
               class="logo"
               src="/brand/logo-horizontal.png"
-              alt="Renovación Carismática Red Nacional Venezuela"
+              alt="Renovación Carismática Católica Red Nacional Venezuela"
               width={168}
               height={34}
             />
@@ -93,8 +96,8 @@ const columnas = [
 
       <div class="footer__legal">
         <span>
-          &copy; {new Date().getFullYear()} Renovación Carismática Red Nacional
-          Venezuela
+          &copy; {new Date().getFullYear()} Renovación Carismática Católica Red
+          Nacional Venezuela
         </span>
       </div>
     </div>
@@ -118,5 +121,15 @@ const columnas = [
   footer.closing > .wrap {
     height: auto;
     min-height: 0;
+  }
+
+  /* Los canales oficiales: enlaces planos con flecha, como pide el kit. */
+  .canales {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3) var(--s-6);
+    list-style: none;
+    margin: var(--s-6) 0 0;
+    padding: 0;
   }
 </style>
