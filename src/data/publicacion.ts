@@ -71,5 +71,16 @@ export const canales = [
   { nombre: "YouTube", url: "https://youtube.com/@rccrednacionalvenezuela" },
 ];
 
-/** El correo de la red (dossier §3.7). Pendiente de confirmar vigencia (spec, P7). */
-export const correo = "rcc.envenezuela@gmail.com";
+/**
+ * Los correos oficiales de la red (confirmados por la organización el
+ * 7/12/26): los del Área de Medios de Comunicación.
+ *
+ * Sustituyen al correo que el Facebook de la red publica como contacto y que
+ * la organización no reconoce como suyo: ese no aparece en ninguna parte de
+ * la web.
+ */
+export const correo = {
+  area: "Medios de Comunicación",
+  principal: "medios@rccrnv.com",
+  alterno: "rccmediosnacional@gmail.com",
+};

@@ -131,11 +131,18 @@ dónde. Ahora:
 
 - **h2:** `Encuentra el grupo de oración más cercano`
 - **Lead:** `Escríbenos con tu ciudad y te orientamos.`
-- **Acción principal (botón lleno):** `Escríbenos` → `mailto:rcc.envenezuela@gmail.com`
+- **Acción principal (botón lleno):** `Escríbenos` → `mailto:medios@rccrnv.com`
+- **Correos oficiales (línea bajo el botón):** `Medios de Comunicación:` ·
+  `medios@rccrnv.com` · `rccmediosnacional@gmail.com`
 - **Canales (enlaces planos, con icono):** Facebook `facebook.com/rccrnvenezuela` ·
   Instagram `@rccrnvenezuela` · YouTube `@rccrednacionalvenezuela`
 - **Sin teléfono:** el 0412-7099918 del área juvenil no entra hasta que el
   cliente confirme que sigue vigente (decisión de August, 2026-12-07).
+
+> **Corrección del 7/12/26.** El correo que el Facebook de la red publica como
+> contacto **no es de la organización**: los únicos oficiales son los dos del
+> Área de Medios de Comunicación. El anterior no aparece en ninguna parte de la
+> web, y `tools/check-datos.mjs` falla si vuelve.
 
 El pie cierra con: «La Renovación Carismática Católica en Venezuela: una red de
 grupos de oración en cinco zonas.» (fuera «los 24 estados»).
@@ -215,5 +222,5 @@ export const lema = { texto: "«Glorifica al Señor Jerusalén, a tu Dios alaba,
 | P4 | «Red de Intercesión Nacional» y «Servicio Nacional de Liberación» vienen del sitio viejo y el dossier no los verifica: se mantienen | La organización |
 | P5 | La invitación de colaborador a `rccrnv/landing` sigue pendiente en la API (responde 404 al aceptarla): el repo está vacío y el build de la plataforma falla | August |
 | P6 | No hay dominio institucional: el destino (`rccrnv.com` está en un hosting vacío, `rccvenezuela.com` está en venta) se decide aparte | August |
-| P7 | El correo `rcc.envenezuela@gmail.com` ya se publica, pero sin confirmar que siga vigente | La organización |
+| P7 | **Resuelto el 7/12/26:** el correo que se publicaba no era de la organización. Los únicos oficiales son `medios@rccrnv.com` y `rccmediosnacional@gmail.com`, los del Área de Medios de Comunicación; el anterior no aparece en ningún sitio | — |
 | P8 | **Resuelto el 7/12/26:** el texto secundario se queda en 6.22:1 (`--muted`). August acepta el valor: es el color secundario del kit y el que ya usa toda la página, incluidos los bloques que estaban en producción. Los títulos y las etiquetas sí van en el acento (10.58:1) | — |

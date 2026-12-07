@@ -39,13 +39,20 @@ const columnas = [
         <h2 id="close-h">Encuentra el grupo de oración más cercano</h2>
         <p>Escríbenos con tu ciudad y te orientamos.</p>
       </div>
-      <a class="btn btn--primary btn--xl" href={`mailto:${correo}`}>
+      <a class="btn btn--primary btn--xl" href={`mailto:${correo.principal}`}>
         Escríbenos
         <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
           <path class="m-arrow__stem" d="M1 6h8"></path>
           <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
         </svg>
       </a>
+
+      <p class="correos">
+        <span>{correo.area}:</span>
+        <a href={`mailto:${correo.principal}`}>{correo.principal}</a>
+        <span aria-hidden="true">·</span>
+        <a href={`mailto:${correo.alterno}`}>{correo.alterno}</a>
+      </p>
 
       <ul class="canales" role="list">
         {
@@ -129,7 +136,28 @@ const columnas = [
     flex-wrap: wrap;
     gap: var(--s-3) var(--s-6);
     list-style: none;
-    margin: var(--s-6) 0 0;
+    margin: 0;
     padding: 0;
+  }
+
+  /* Los correos oficiales, debajo del botón: los dos del Área de Medios de
+     Comunicación, a la vista y con su enlace. Sin la flecha de los canales:
+     aquí lo que se escribe es una dirección, no una página. */
+  .correos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s-2) var(--s-3);
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--t-small);
+  }
+  .correos a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .correos a:hover,
+  .correos a:focus-visible {
+    text-decoration: underline;
   }
 </style>

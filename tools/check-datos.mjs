@@ -71,9 +71,11 @@ ok(
   canales.every((c) => c.url.startsWith("https://")),
   "canales: todas las direcciones empiezan por https://"
 );
+/* Los correos oficiales: los dos del Área de Medios de Comunicación (7/12/26). */
 ok(
-  correo === "rcc.envenezuela@gmail.com",
-  "correo: no es el correo de la organización (dossier §3.7)"
+  correo.principal === "medios@rccrnv.com" &&
+    correo.alterno === "rccmediosnacional@gmail.com",
+  "correo: no son los correos oficiales de la organización (7/12/26)"
 );
 
 /* ── 7. El lema: el del ciclo, y solo ese ────────────────────────────────── */
@@ -120,6 +122,12 @@ for (const f of fuentes) {
   ok(!/Zona Sur/i.test(txt), `${f.replace(raiz + "/", "")}: «Zona Sur» no está verificada como sexta zona`);
   ok(!/Tierra de Gracia/i.test(txt), `${f.replace(raiz + "/", "")}: «Tierra de Gracia» no es un lema de la RCCRNV`);
   ok(!/\b0?4\d{2}[-\s]?\d{3}[-\s]?\d{4}\b/.test(txt), `${f.replace(raiz + "/", "")}: hay un teléfono en formato real`);
+  /* El correo que el Facebook de la red publica como contacto no es de la
+     organización (7/12/26): los únicos oficiales son los dos de medios. */
+  ok(
+    !/rcc\.envenezuela@gmail\.com/.test(txt),
+    `${f.replace(raiz + "/", "")}: ese correo no es de la organización`
+  );
   /* Criterio: «red», «barca» y «mar adentro» son vocabulario propio de la
      organización (dossier §3.8) y pueden aparecer; lo que no puede aparecer es la
      frase del lema del ciclo anterior, «Lleva la barca mar adentro y echen las redes

@@ -19,6 +19,13 @@
 > el «8» del hero, el título de la banda, el guard de `tools/check-datos.mjs` (que
 > ahora fija la lista entera, nombres y orden) y las menciones de este plan y del
 > spec. Cierra además el punto P2.
+>
+> **Corrección del 7/12/26 — el correo publicado no era de la organización.** Los
+> únicos correos oficiales son los dos del **Área de Medios de Comunicación**:
+> `medios@rccrnv.com` y `rccmediosnacional@gmail.com`. El que el Facebook de la
+> red publica como contacto no es suyo y no aparece en ninguna parte de la web;
+> `tools/check-datos.mjs` falla si vuelve. El botón «Escríbenos» apunta al
+> primero y los dos quedan a la vista en una línea bajo el botón. Cierra P7.
 
 ## Global Constraints
 
@@ -31,7 +38,7 @@ Copiados literalmente del spec (`docs/superpowers/specs/2026-12-07-contenido-dos
 - **Sin sombra ni tinte en la interfaz** (`backgrounds.md`: *«Other kinds stay flat»*). La única sombra es la del logo del hero, ya aprobada.
 - **El lema es «Glorifica al Señor Jerusalén, a tu Dios alaba, oh Sión» (Sal 147,12)**, y vive en un solo archivo. Lc 5,4b no aparece en ningún sitio.
 - **No se afirma nada del §10 del dossier** (lo no verificado): ni cifras de fieles o grupos, ni «Región Bolivariana» como zona, ni «Zona Sur» como sexta zona, ni la directiva nacional completa, ni el significado de RIN o M.C.S.
-- **Sin teléfono real**: `04xx-xxxxxxx` no aparece en el código. El correo es el de la organización (`rcc.envenezuela@gmail.com`, dossier §3.7), verificado con el cliente antes de publicar (spec P7).
+- **Sin teléfono real**: `04xx-xxxxxxx` no aparece en el código. El correo es el de la organización: los dos del Área de Medios de Comunicación, `medios@rccrnv.com` y `rccmediosnacional@gmail.com` (confirmados el 7/12/26). El correo que el Facebook de la red publica como contacto **no es de la organización** y no aparece en ninguna parte (spec P7).
 - **El copy del sitio viejo no se reescribe**: orientaciones y recursos se conservan tal cual.
 - **Verificación obligatoria antes de cada commit:** `node tools/check-datos.mjs` en verde, `copy-lint` con 0 FAIL, `astro build` limpio y el arnés con 0 hallazgos en 1440×900, 1024×768, 768×1024 y 390×844. La comprobación de datos está en verde desde el final de la Task 2: por eso las tres frases con «24 estados» se quitan allí y no en las tareas 3 y 6. **Ningún commit deja el build roto:** `src/data/copy.ts` sobrevive hasta la Task 5, que es cuando su sección desaparece.
 - **El texto de cuerpo usa `--muted`** (6.22:1 sobre el blanco), igual que los bloques ya en producción (servicios, orientaciones, recursos). El spec pide 7:1 para el texto nuevo: se cumple en etiquetas y titulares (10.58:1 en el acento), pero el secundario queda por debajo y queda anotado como pendiente (spec, P8).
@@ -132,8 +139,9 @@ ok(
   "canales: todas las direcciones empiezan por https://"
 );
 ok(
-  correo === "rcc.envenezuela@gmail.com",
-  "correo: no es el correo de la organización (dossier §3.7)"
+  correo.principal === "medios@rccrnv.com" &&
+    correo.alterno === "rccmediosnacional@gmail.com",
+  "correo: no son los correos oficiales de la organización (7/12/26)"
 );
 
 /* ── 7. El lema: el del ciclo, y solo ese ────────────────────────────────── */
@@ -459,8 +467,16 @@ export const canales = [
   { nombre: "YouTube", url: "https://youtube.com/@rccrednacionalvenezuela" },
 ];
 
-/** El correo de la red (dossier §3.7). Pendiente de confirmar vigencia (spec, P7). */
-export const correo = "rcc.envenezuela@gmail.com";
+/**
+ * Los correos oficiales de la red (confirmados el 7/12/26): los del Área de
+ * Medios de Comunicación. Sustituyen al correo que el Facebook publica como
+ * contacto y que la organización no reconoce como suyo.
+ */
+export const correo = {
+  area: "Medios de Comunicación",
+  principal: "medios@rccrnv.com",
+  alterno: "rccmediosnacional@gmail.com",
+};
 ```
 
 - [ ] **Step 4: Cambia los imports de la página**
@@ -1157,13 +1173,20 @@ Sustituye:
 por:
 
 ```astro
-      <a class="btn btn--primary btn--xl" href={`mailto:${correo}`}>
+      <a class="btn btn--primary btn--xl" href={`mailto:${correo.principal}`}>
         Escríbenos
         <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
           <path class="m-arrow__stem" d="M1 6h8"></path>
           <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
         </svg>
       </a>
+
+      <p class="correos">
+        <span>{correo.area}:</span>
+        <a href={`mailto:${correo.principal}`}>{correo.principal}</a>
+        <span aria-hidden="true">·</span>
+        <a href={`mailto:${correo.alterno}`}>{correo.alterno}</a>
+      </p>
 
       <ul class="canales">
         {
@@ -1410,7 +1433,7 @@ En `~/Dev/Obsidian/August/01 Proyectos/RCCRNV - Sitio web.md`:
 - Añade a `## Decisiones` una fila: `| 2026-12-07 | El contenido de la home sale del dossier verificado; fuera «24 estados» y «6 áreas» | El dossier no respalda esas dos cifras: los hechos son 5 zonas, 8 áreas y desde 1973 |`
 - Añade a `## Decisiones` una fila: `| 2026-12-07 | Fuera la pantalla del año (pilares y valores) | El lema del ciclo cambió en el ANASER 2026; ese documento pertenece al ciclo anterior |`
 - Añade a `## Registro`: `- 2026-12-07: home reconstruida con el contenido del dossier: sección de organización (cadena de seis niveles + las ocho áreas), sección de las cinco zonas, cierre con el correo y los tres canales reales, y `tools/check-datos.mjs` como comprobación de contenido contra el dossier.`
-- En `## Próximos pasos`, añade: `- [ ] Confirmar con la organización que `rcc.envenezuela@gmail.com` sigue vigente (spec P7).` y `- [ ] Confirmar los dos servicios del sitio viejo que el dossier no verifica: «Red de Intercesión Nacional» y «Servicio Nacional de Liberación» (spec P4).`
+- En `## Próximos pasos`, añade: `- [ ] Confirmar con la organización que el correo publicado sigue vigente (spec P7).` y `- [ ] Confirmar los dos servicios del sitio viejo que el dossier no verifica: «Red de Intercesión Nacional» y «Servicio Nacional de Liberación» (spec P4).`
 
 - [ ] **Step 4: Actualiza la tabla de pendientes del spec**
 
@@ -1423,7 +1446,7 @@ como están salvo donde se dice lo contrario:
 | P3 | La banda de las ocho áreas se ha implementado; se puede quitar (y con ella, el «8» del hero) | August |
 | P4 | «Red de Intercesión Nacional» y «Servicio Nacional de Liberación» vienen del sitio viejo y el dossier no los verifica: se mantienen | La organización |
 | P5 | La invitación de colaborador a `rccrnv/landing` sigue pendiente en la API (responde 404 al aceptarla): el repo está vacío y el build de la plataforma falla | August |
-| P7 | El correo `rcc.envenezuela@gmail.com` ya se publica, pero sin confirmar que siga vigente | La organización |
+| P7 | **Resuelto el 7/12/26:** el correo que se publicaba no era de la organización. Los únicos oficiales son `medios@rccrnv.com` y `rccmediosnacional@gmail.com` (Área de Medios de Comunicación); el anterior no aparece en ningún sitio | — |
 | P8 | **Nuevo:** el texto secundario va a 6.22:1 (`--muted`), por debajo del 7:1 que pide el spec. Se mantiene por coherencia con los bloques que ya estaban en producción; decidir si se sube de tono | August |
 ```
 
