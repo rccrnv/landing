@@ -76,7 +76,7 @@ La cadena, seis bloques numerados en dos columnas de tres (span 6):
 | 01 | Grupo de oración | La célula básica: alabar, adorar, leer la Palabra y compartir el testimonio. Puede ser parroquial o en casa. |
 | 02 | Comité diocesano | Su coordinador diocesano y su asesor diocesano, que hace de enlace con el obispo. |
 | 03 | Zona | Cinco zonas, cada una con su coordinador y sus circunscripciones eclesiales. |
-| 04 | Comité Nacional de Servicio | Coordina la red; lo preside la Coordinación Nacional. |
+| 04 | Comité Nacional de Servicio | Coordina la red en todo el país. Lo preside la Coordinación Nacional. |
 | 05 | Consejo Nacional de Servicio | Se reúne cuatro veces al año, con el Comité y los asesores. |
 | 06 | Asesores nacionales | Los obispos que guían a la Coordinación Nacional y a la red. |
 
@@ -90,7 +90,7 @@ bajo la guía de los obispos asesores.»
 
 Debajo de eso, la banda secundaria con los **catorce nombres de área de servicio**:
 Juvenil · Familia · Comunidades · Comunicación · Social · Vocacional · Infantil ·
-MBC (Escuelas de Formación «Pablo») · Sanación y Liberación · M.C.S. · Diakonía ·
+MBC — Escuelas de Formación «Pablo» · Sanación y Liberación · M.C.S. · Diakonía ·
 Koinonia · Medios de Comunicación · Parresía.
 
 > **Puntos abiertos (P2 y P3).** (P2) La lista oficial trae «Comunicación» y
