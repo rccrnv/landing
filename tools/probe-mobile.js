@@ -1,9 +1,9 @@
 const r = await page.evaluate(async () => {
   const out = [];
   const leads = [
-    'Una red de la Renovación Carismática Católica: cuatro servicios nacionales y una guía de servicio común en los 24 estados.',
-    'Cuatro servicios nacionales y una guía de servicio común en los 24 estados del país.',
-    'Cuatro servicios nacionales y una guía de servicio común en toda Venezuela.',
+    'Una red de grupos de oración en cinco zonas del país, con cuatro servicios nacionales y una guía de servicio común.',
+    'La Renovación Carismática Católica en Venezuela: una red de grupos de oración en cinco zonas.',
+    'Una red de grupos de oración en cinco zonas de Venezuela, con sus cuatro servicios nacionales y una guía de servicio común.',
   ];
   for (const scale of [1, 0.86]) {
     for (const lead of leads) {

@@ -195,7 +195,7 @@ import { orientaciones, recursos } from "../data/publicacion";
 
         <div class="areas-banda">
           <h3 class="sub">Catorce áreas de servicio</h3>
-          <ul class="areas areas--linea">
+          <ul class="areas--linea">
             {
               areas.map((a) => (
                 <li>{a.titulo}</li>
@@ -550,10 +550,7 @@ import { orientaciones, recursos } from "../data/publicacion";
     letter-spacing: -0.015em;
     hyphens: none;
   }
-  /* La banda de las catorce áreas: una línea de nombres, sin cajas.
-     Va después de `.areas` a propósito: la banda usa las dos clases y esta
-     decide su forma (una línea), no la rejilla de tres columnas del bloque
-     viejo, que Task 5 se lleva. */
+  /* La banda de las catorce áreas: una línea de nombres, sin cajas. */
   .areas--linea {
     display: flex;
     flex-wrap: wrap;
