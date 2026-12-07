@@ -1176,7 +1176,52 @@ Añade al `<style>` de `src/components/SiteFooter.astro`:
   }
 ```
 
-- [ ] **Step 5: Compueba y construye**
+- [ ] **Step 5: Los nombres de la organización en el header y en el pie**
+
+El nombre oficial es «Renovación Carismática Católica Red Nacional Venezuela»:
+ya aparece en el `<title>` y en las descripciones, pero se quedó atrás en los
+textos alternativos y en las etiquetas de accesibilidad del header y del pie.
+
+En `src/components/SiteHeader.astro`, la etiqueta del logo:
+
+```astro
+  <a class="nav__logo" href="#top" aria-label="Renovación Carismática Red Nacional Venezuela — inicio">
+```
+→
+```astro
+  <a class="nav__logo" href="#top" aria-label="Renovación Carismática Católica Red Nacional Venezuela — inicio">
+```
+
+Y en **los dos** archivos (`SiteHeader.astro` y `SiteFooter.astro`), el texto alternativo del logo:
+
+```astro
+              alt="Renovación Carismática Red Nacional Venezuela"
+```
+→
+```astro
+              alt="Renovación Carismática Católica Red Nacional Venezuela"
+```
+
+Y en `src/components/SiteFooter.astro`, la línea de créditos:
+
+```astro
+        <span>
+          &copy; {new Date().getFullYear()} Renovación Carismática Red Nacional
+          Venezuela
+        </span>
+```
+→
+```astro
+        <span>
+          &copy; {new Date().getFullYear()} Renovación Carismática Católica Red
+          Nacional Venezuela
+        </span>
+```
+
+> El texto alternativo lo lee el lector de pantalla: describe a la
+> organización, y el nombre que se dice en voz alta es el que lleva «Católica».
+
+- [ ] **Step 6: Compueba y construye**
 
 Run: `cd /Users/august/Dev/personal/RCC/rccrnv-web && node tools/check-datos.mjs`
 Expected: `check-datos: todo cuadra`
@@ -1184,7 +1229,7 @@ Expected: `check-datos: todo cuadra`
 Run: `cd /Users/august/Dev/personal/RCC/rccrnv-web && npx astro build`
 Expected: `1 page(s) built`.
 
-- [ ] **Step 6: El arnés y la revisión visual**
+- [ ] **Step 7: El arnés y la revisión visual**
 
 Run_script con `path` = `/Users/august/Dev/personal/RCC/rccrnv-web/tools/run-check.js`.
 Expected: `"findings": []`.
@@ -1193,7 +1238,7 @@ Después, captura el cierre (con `tools/shot-view.js` a 1280×720, sección
 `contacto`) y comprueba a ojo: el botón dice «Escríbenos», debajo están los tres
 canales, y el lede ya no dice «24 estados».
 
-- [ ] **Step 7: Commit**
+- [ ] **Step 8: Commit**
 
 ```bash
 cd /Users/august/Dev/personal/RCC/rccrnv-web
