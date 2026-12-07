@@ -160,6 +160,10 @@ for (const f of fuentes) {
     `${f.replace(raiz + "/", "")}: color fuera de la capa de marca: ${hexes.join(", ")}`
   );
   ok(!/24 estados/i.test(txt), `${f.replace(raiz + "/", "")}: «24 estados» no está verificado`);
+  ok(
+    !/etiqueta:\s*["'][^"']*Estado/i.test(txt),
+    `${f.replace(raiz + "/", "")}: ninguna cifra puede etiquetarse por estados`
+  );
   ok(!/Región Bolivariana/i.test(txt), `${f.replace(raiz + "/", "")}: «Región Bolivariana» no es una zona nacional`);
   ok(!/Zona Sur/i.test(txt), `${f.replace(raiz + "/", "")}: «Zona Sur» no está verificada como sexta zona`);
   ok(!/Tierra de Gracia/i.test(txt), `${f.replace(raiz + "/", "")}: «Tierra de Gracia» no es un lema de la RCCRNV`);
