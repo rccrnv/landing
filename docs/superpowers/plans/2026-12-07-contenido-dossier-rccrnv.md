@@ -741,7 +741,7 @@ de la guía (`id="guia"`) y antes de la sección de áreas, inserta:
         </ol>
 
         <p class="coordinacion">
-          <strong>Coordinación Nacional:</strong> Nasyuris Hernández, desde
+          Coordinación Nacional: <strong>Nasyuris Hernández</strong>, desde
           noviembre de 2026, elegida por dos años bajo la guía de los obispos
           asesores.
         </p>
@@ -768,6 +768,12 @@ Añade al `<style>` de `src/pages/index.astro`, después del bloque de la guía:
   /* ── Organización ────────────────────────────────────────────────────────
      La cadena de la red: seis niveles con el mismo bloque de la página
      (filete, número en el acento, título, texto). Dos columnas de tres. */
+  /* El aire del encabezado: aquí la sección trae mucha gente y el del kit
+     (48 px) no cabe; esta sección baja a 32 px para que el contenido respire
+     dentro de su caja. */
+  #organizacion .section-head {
+    margin-bottom: var(--s-6);
+  }
   .niveles {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -782,7 +788,7 @@ Añade al `<style>` de `src/pages/index.astro`, después del bloque de la guía:
     grid-template-columns: 2.5rem 1fr;
     column-gap: var(--s-4);
     align-content: start;
-    padding-block: var(--s-5);
+    padding-block: var(--s-3);
     border-top: 1px solid var(--line);
   }
   .nivel .num {
@@ -802,13 +808,13 @@ Añade al `<style>` de `src/pages/index.astro`, después del bloque de la guía:
   .nivel p:last-child {
     grid-column: 2;
     color: var(--muted);
-    font-size: var(--t-body);
+    font-size: var(--t-small);
     line-height: 1.5;
   }
   /* Quién coordina: una línea, con el nombre en el acento. */
   .coordinacion {
-    margin-top: var(--s-6);
-    padding-top: var(--s-5);
+    margin-top: var(--s-5);
+    padding-top: var(--s-4);
     border-top: 1px solid var(--line);
     font-size: var(--t-lead);
     line-height: 1.5;
@@ -816,20 +822,24 @@ Añade al `<style>` de `src/pages/index.astro`, después del bloque de la guía:
   }
   .coordinacion strong {
     font-weight: 500;
+    color: var(--action);
   }
-  /* La banda de las catorce áreas: una línea de nombres, sin cajas. */
+  /* La banda de las catorce áreas: el bloque que la sostiene. */
   .areas-banda {
-    margin-top: var(--s-7);
+    margin-top: var(--s-6);
   }
+  /* La banda va DESPUÉS de las reglas de `.areas` del bloque viejo: si no, la
+     rejilla de tres columnas gana y la banda sale en tres columnas en vez de
+     en una línea. En la Task 5 se borra `.areas` y esta regla se queda. */
   .areas--linea {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s-2) var(--s-5);
+    gap: 0 var(--s-5);
     list-style: none;
     margin: 0;
     padding: 0;
     color: var(--muted);
-    font-size: var(--t-body);
+    font-size: var(--t-small);
   }
   .areas--linea li {
     min-width: 0;
@@ -874,6 +884,15 @@ pantalla), baja en este orden: primero el `padding-block` de `.nivel`, de
 todavía no cabe, quita la banda de las catorce áreas (el `<div class="areas-banda">`),
 que es secundaria (spec, P3), y **avisa a August**: el «14» del hero depende de
 esa banda.
+
+> **Decisión de August, 7/12/26:** la banda **se queda**. La sección no cabía en
+> su caja de contenido (704 px de contenido en una caja de 660 px), y en vez de
+> quitar la banda se ajustó el aire: el `padding-block` de los niveles a
+> `--s-3`, los márgenes y el `padding` de la línea de coordinación un paso más
+> abajo, la separación de fila de la banda a 0, la lista de la banda a
+> `--t-small` y el aire del encabezado de la sección a 32 px. Resultado medido a
+> 1440×900: 666 px de contenido en una caja de 708 px, 114 px hasta el borde de
+> la sección y 234 px de hueco hasta el encabezado siguiente.
 
 - [ ] **Step 6: Commit**
 
