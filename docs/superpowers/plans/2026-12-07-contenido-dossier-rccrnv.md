@@ -1009,6 +1009,11 @@ Sustituye el bloque de estilos `.areas { … }`, `.area { … }`, `.area__n { �
 > sueltas en las media queries (los `grid-template-columns` de 1279px, 767px y
 > 639px) se van con el bloque viejo: bórralas, o el navegador seguirá aplicando
 > una rejilla de tres columnas a la banda de las catorce áreas.
+>
+> Ojo al orden: en la Task 4 el modificador `.areas--linea` quedó **después**
+> de `.areas` en la cascada, porque si no la rejilla de tres columnas del
+> bloque viejo gana y la banda sale en tres columnas en vez de en una línea.
+> Al borrar `.areas`, `.areas--linea` se queda donde está.
 
 - [ ] **Step 3: Arregla los enlaces que apuntaban a `#areas` y borra el módulo viejo**
 
