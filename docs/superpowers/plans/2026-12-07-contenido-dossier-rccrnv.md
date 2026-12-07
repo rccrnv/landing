@@ -1320,7 +1320,42 @@ Añade al final de la sección `## Contenido` de `DESIGN.md`:
   <!-- 2026-12-07 -->
 ```
 
-- [ ] **Step 2: El vault**
+- [ ] **Step 2: Limpia lo que quedó mirando a una página que ya no existe**
+
+Tres cosas se quedaron obsoletas con el cambio de la sección de áreas a la de
+zonas:
+
+1. `tools/probe-areas.js` sondea la sección `#areas`, que esta tarea sustituyó
+   por la de zonas: el script ahora lanza un error. Bórralo:
+
+```bash
+cd /Users/august/Dev/personal/RCC/rccrnv-web
+rm tools/probe-areas.js
+```
+
+2. `tools/probe-mobile.js` tiene tres textos de prueba con «los 24 estados» y
+   «toda Venezuela», que ya no existen en la página. Pon los del hero actual:
+
+```js
+  const leads = [
+    'Una red de grupos de oración en cinco zonas del país, con cuatro servicios nacionales y una guía de servicio común.',
+    'La Renovación Carismática Católica en Venezuela: una red de grupos de oración en cinco zonas.',
+    'Una red de grupos de oración en cinco zonas de Venezuela, con sus cuatro servicios nacionales y una guía de servicio común.',
+  ];
+```
+
+3. En `src/pages/index.astro`, el comentario que explica por qué `.areas--linea`
+   va después de `.areas` ya no tiene sentido: `.areas` ya no existe. Reescríbelo
+   así:
+
+```css
+  /* La banda de las catorce áreas: una línea de nombres, sin cajas. */
+```
+
+> Y comprueba que ninguna otra sonda apunte a una sección que ya no está:
+> `grep -rn "querySelector('#" tools/` no debe devolver `#areas`.
+
+- [ ] **Step 3: El vault**
 
 En `~/Dev/Obsidian/August/01 Proyectos/RCCRNV - Sitio web.md`:
 
@@ -1330,7 +1365,7 @@ En `~/Dev/Obsidian/August/01 Proyectos/RCCRNV - Sitio web.md`:
 - Añade a `## Registro`: `- 2026-12-07: home reconstruida con el contenido del dossier: sección de organización (cadena de seis niveles + las catorce áreas), sección de las cinco zonas, cierre con el correo y los tres canales reales, y `tools/check-datos.mjs` como comprobación de contenido contra el dossier.`
 - En `## Próximos pasos`, añade: `- [ ] Confirmar con la organización que `rcc.envenezuela@gmail.com` sigue vigente (spec P7).` y `- [ ] Confirmar los dos servicios del sitio viejo que el dossier no verifica: «Red de Intercesión Nacional» y «Servicio Nacional de Liberación» (spec P4).`
 
-- [ ] **Step 3: Actualiza la tabla de pendientes del spec**
+- [ ] **Step 4: Actualiza la tabla de pendientes del spec**
 
 En `docs/superpowers/specs/2026-12-07-contenido-dossier-rccrnv-design.md`, la
 tabla de §8 cambia en cuatro filas y gana una. Las filas P1, P6 y P7 se dejan
@@ -1348,7 +1383,7 @@ como están salvo donde se dice lo contrario:
 > No toques el resto de la tabla: P1 sigue tachada y P6 sigue siendo la decisión
 > del dominio, que no cambia con este trabajo.
 
-- [ ] **Step 4: Verificación final completa**
+- [ ] **Step 5: Verificación final completa**
 
 ```bash
 cd /Users/august/Dev/personal/RCC/rccrnv-web
@@ -1361,19 +1396,19 @@ git status --short
 Expected: `check-datos: todo cuadra` · `0 FAIL` · `1 page(s) built` · `git status`
 limpio (o solo `docs/` sin commitear).
 
-- [ ] **Step 5: El arnés, la última pasada**
+- [ ] **Step 6: El arnés, la última pasada**
 
 Run_script con `path` = `/Users/august/Dev/personal/RCC/rccrnv-web/tools/run-check.js`.
 Expected: `"findings": []` en las cuatro medidas.
 
-- [ ] **Step 6: Capturas de las seis pantallas**
+- [ ] **Step 7: Capturas de las seis pantallas**
 
 Con `tools/shot-view.js` (que lee `window.__shot`), captura a 1280×720 cada
 sección: `top`, `servicios`, `guia`, `organizacion`, `zonas` y `contacto`.
 Guárdalas en `docs/preview/` y míralas: ninguna pantalla puede quedar con una
 franja vacía abajo y el bloque de las zonas debe leerse en grande.
 
-- [ ] **Step 7: Commit**
+- [ ] **Step 8: Commit**
 
 ```bash
 cd /Users/august/Dev/personal/RCC/rccrnv-web
@@ -1381,7 +1416,7 @@ git add DESIGN.md docs/
 git commit -m "Reglas de contenido, capturas de las seis pantallas y cierre del trabajo"
 ```
 
-- [ ] **Step 8: El vault, fuera del repo**
+- [ ] **Step 9: El vault, fuera del repo**
 
 El vault (`~/Dev/Obsidian/August`) **no está versionado con git** —no tiene
 `.git`—, así que allí no hay nada que commitear: la nota se guarda tal cual y se
