@@ -1174,7 +1174,8 @@ Quita los dos props que quedan sin uso: en el bloque `interface Props` borra las
 líneas `cta?: string;` y `ctaHref?: string;`, y en la desestructuración borra las
 dos líneas `cta = "Encuentra tu grupo",` y `ctaHref = "#contacto",`. La página
 llama al pie sin props (`<SiteFooter />` en `index.astro`), así que nadie los
-pasa: se pueden borrar sin más.
+pasa: se pueden borrar sin más. Y si el bloque `interface Props` y la
+desestructuración se quedan vacíos, bórralos enteros: no dejan nada que hacer.
 
 - [ ] **Step 3: El lede del pie**
 
@@ -1278,7 +1279,7 @@ canales, y el lede ya no dice «24 estados».
 
 ```bash
 cd /Users/august/Dev/personal/RCC/rccrnv-web
-git add src/components/SiteFooter.astro
+git add src/components/SiteFooter.astro src/components/SiteHeader.astro
 git commit -m "Cierre: el correo de la red y los tres canales oficiales"
 ```
 
