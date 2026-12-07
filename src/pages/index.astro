@@ -195,7 +195,7 @@ import { orientaciones, recursos } from "../data/publicacion";
 
         <div class="areas-banda">
           <h3 class="sub">Catorce áreas de servicio</h3>
-          <ul class="areas--linea">
+          <ul class="areas--linea" role="list">
             {
               areas.map((a) => (
                 <li>{a.titulo}</li>
@@ -226,7 +226,7 @@ import { orientaciones, recursos } from "../data/publicacion";
         <div class="areas-grid">
           <div class="group">
             <h3 class="sub">Las cinco zonas</h3>
-            <ul class="zonas">
+            <ul class="zonas" role="list">
               {
                 zonas.map((z) => (
                   <li class="zona">

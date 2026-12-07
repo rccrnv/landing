@@ -1,7 +1,7 @@
 ---
 /**
  * footer.closing: la última sección de la página, una sola pantalla.
- * Row 1: el cierre (el h2 y la acción principal, la misma palabra del nav).
+ * Row 1: el cierre (el h2, la llamada a escribir, el botón «Escríbenos» y los tres canales).
  * Row 2: los enlaces y la fila legal, con la línea de créditos.
  *
  * Regla de contactos (house rule 9): sin número de registro, sin VAT, sin
@@ -47,7 +47,7 @@ const columnas = [
         </svg>
       </a>
 
-      <ul class="canales">
+      <ul class="canales" role="list">
         {
           canales.map((c) => (
             <li>

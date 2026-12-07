@@ -57,7 +57,13 @@ window.__checkRcc = async function (url, sizes) {
       const r = s.getBoundingClientRect();
       const ratio = r.height / h;
       const id = s.id || `section-${i}`;
-      if (ratio < 0.95 || ratio > 2.05) {
+      /* La banda del alto depende de lo que el kit fija: a 1280 px de ancho o
+         más la sección está clavada a una pantalla exacta, así que no puede
+         medir más que una pantalla; por debajo la sección crece (para que el
+         contenido que no cabe no se monte sobre la de abajo) y tiene que poder
+         llegar a dos pantallas. */
+      const banda = w >= 1280 ? 1.05 : 2.05;
+      if (ratio < 0.95 || ratio > banda) {
         F("section-height", `${id}: ${r.height.toFixed(0)}px = ${ratio.toFixed(2)} pantallas`);
       }
       // el h2 primero: el primer hijo con texto debe ser el encabezado
@@ -70,6 +76,27 @@ window.__checkRcc = async function (url, sizes) {
           F("collide", `${id}: "${(el.textContent || "").trim().slice(0, 28)}" sale de la sección`);
         }
       });
+    });
+
+    // ── 3b. el contenido cabe dentro de la caja de su sección ─────────
+    /* El alto de la sección no dice si su contenido cabe: una caja clavada a
+       una pantalla puede esconder un texto que se sale por debajo. La caja es
+       el clientHeight de la sección menos su padding de arriba y de abajo; el
+       contenido es el scrollHeight de su .wrap interior (con su aire). Si el
+       contenido es más alto que la caja, el texto se sale de su caja. */
+    const conCaja = [...doc.querySelectorAll("main > section, main > .section, footer.closing")];
+    conCaja.forEach((s, i) => {
+      const wrap = s.querySelector(":scope > .wrap");
+      if (!wrap) return;
+      const cs = getComputedStyle(s);
+      const caja = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const contenido = wrap.scrollHeight;
+      // un píxel de margen: clientHeight y scrollHeight son enteros y la caja
+      // puede salir fraccionada (--padb, --bar); eso no es un desborde real.
+      if (contenido > caja + 1) {
+        const id = s.id || s.classList[0] || `section-${i}`;
+        F("section-overflow", `${id}: contenido ${contenido}px > caja ${caja.toFixed(0)}px`);
+      }
     });
 
     // ── 4. el hero ocupa solo la primera pantalla ─────────────────────

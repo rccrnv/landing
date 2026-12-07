@@ -1,7 +1,7 @@
 /**
  * Comprobación del contenido contra el dossier.
  *
- * El arnés (tools/run-check.js) mide la maquetación; esto mide los datos.
+ * El arnés (public/tools/layout-harness.js) mide la maquetación; esto mide los datos.
  * Falla si un recuento no cuadra, si el lema no es el del ciclo, si aparece
  * un color fuera de la capa de marca o si aparece una afirmación que el
  * dossier marca como no verificada (§10).
