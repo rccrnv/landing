@@ -1401,12 +1401,17 @@ como están salvo donde se dice lo contrario:
 cd /Users/august/Dev/personal/RCC/rccrnv-web
 node tools/check-datos.mjs
 node .agents/skills/design-taste-frontend/scripts/copy-lint.mjs src/pages/index.astro --kind service
+node .agents/skills/design-taste-frontend/scripts/copy-lint.mjs src/components --kind service
 npx astro build
 git status --short
 ```
 
-Expected: `check-datos: todo cuadra` · `0 FAIL` · `1 page(s) built` · `git status`
+Expected: `check-datos: todo cuadra` · `0 FAIL` · `0 FAIL` · `1 page(s) built` · `git status`
 limpio (o solo `docs/` sin commitear).
+
+> El linter se pasa **también** sobre `src/components`: el copy del pie («Escríbenos»,
+> «Organización») y el del header no entran en el chequeo si solo se mira la
+> página.
 
 - [ ] **Step 6: El arnés, la última pasada**
 
