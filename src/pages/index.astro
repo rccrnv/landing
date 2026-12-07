@@ -511,6 +511,16 @@ import { orientaciones, recursos } from "../data/publicacion";
     gap: var(--s-5);
     align-content: start;
   }
+  /* Las dos palancas de aire de la pantalla de las zonas: el del encabezado al
+     contenido, como en la sección de la organización (el del kit, 48 px, no
+     cabe en una pantalla a 1440×900 y el contenido se sale), y el hueco entre
+     el título del grupo y su lista. */
+  #zonas .section-head {
+    margin-bottom: var(--s-6);
+  }
+  #zonas .areas-grid .group {
+    gap: var(--s-4);
+  }
   .sub {
     font-family: var(--font-display);
     font-weight: var(--display-weight);
@@ -576,7 +586,7 @@ import { orientaciones, recursos } from "../data/publicacion";
     display: grid;
     gap: var(--s-1);
     align-content: start;
-    padding-block: var(--s-4);
+    padding-block: var(--s-3);
     border-top: 1px solid var(--line);
   }
   .recurso h3 {
