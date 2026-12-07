@@ -173,3 +173,22 @@ concreta con su motivo. Si una regla y el código se contradicen, el código est
 
 - **Los botones son verbo + objeto.** Nada de "Learn more", "Descubre", "Explora".
   <!-- taste-skill, references/copy.md §Five rules -->
+
+- **El vocabulario de la organización es el de la web:** red, barca, parresia,
+  mar adentro, puertos seguros, Kerygma, Bautismo en el Espíritu. No se traducen
+  ni se sustituyen por sinónimos.
+  <!-- 2026-12-07: el dossier «RCCRNV 2026 — Misión, Visión y Valores» da el
+       léxico propio de la organización -->
+
+- **Nada que no esté verificado.** Toda cifra, nombre o fecha sale del dossier
+  verificado o del sitio viejo de la propia organización. Lo que el dossier marca
+  como no verificado no aparece en ninguna parte de la página.
+  <!-- 2026-12-07: dossier §10 -->
+
+- **El lema es un dato de ciclo, no un adorno.** Vive en `src/data/lema.ts` y en
+  ningún otro sitio: cuando la organización cambie de lema, se cambia ahí.
+  <!-- 2026-12-07 -->
+
+- **El copy del sitio viejo no se reescribe.** Las orientaciones y los recursos
+  son contenido de la propia organización: se conservan tal cual.
+  <!-- 2026-12-07 -->

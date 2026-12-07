@@ -204,9 +204,10 @@ export const lema = { texto: "«Glorifica al Señor Jerusalén, a tu Dios alaba,
 | # | Pendiente | Quién |
 |---|---|---|
 | P1 | ~~¿Los cuatro pilares siguen vigentes?~~ **Resuelto el 7/12/26**: no; la pantalla del año se retira y la home queda en seis pantallas | — |
-| P2 | «Comunicación» y «Medios de Comunicación» figuran por separado; «M.C.S.» no está desplegada. Se muestran tal cual hasta que la organización lo aclare | La organización |
-| P3 | La banda de las catorce áreas es secundaria y puede quitarse (y con ella, el «14» del hero) | August |
-| P4 | «Red de Intercesión Nacional» y «Servicio Nacional de Liberación» vienen del sitio viejo; el dossier no los verifica. Se mantienen y se marcan | La organización |
-| P5 | El repositorio `rccrnv/landing` está vacío porque falta permiso de escritura para `faugustdev`; el build de la plataforma falla mientras tanto | August |
+| P2 | «Comunicación» y «Medios de Comunicación» siguen figurando por separado y «M.C.S.» sin desplegar: la web los muestra tal cual, como ordena este spec | La organización |
+| P3 | La banda de las catorce áreas se ha implementado; se puede quitar (y con ella, el «14» del hero) | August |
+| P4 | «Red de Intercesión Nacional» y «Servicio Nacional de Liberación» vienen del sitio viejo y el dossier no los verifica: se mantienen | La organización |
+| P5 | La invitación de colaborador a `rccrnv/landing` sigue pendiente en la API (responde 404 al aceptarla): el repo está vacío y el build de la plataforma falla | August |
 | P6 | No hay dominio institucional: el destino (`rccrnv.com` está en un hosting vacío, `rccvenezuela.com` está en venta) se decide aparte | August |
-| P7 | El correo `rcc.envenezuela@gmail.com` está documentado (dossier §3.7) pero sin fecha: hay que confirmar que sigue vigente antes de publicarlo como «Escríbenos» | La organización |
+| P7 | El correo `rcc.envenezuela@gmail.com` ya se publica, pero sin confirmar que siga vigente | La organización |
+| P8 | **Nuevo:** el texto secundario va a 6.22:1 (`--muted`), por debajo del 7:1 que pide el spec. Se mantiene por coherencia con los bloques que ya estaban en producción; decidir si se sube de tono | August |
