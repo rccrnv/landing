@@ -1352,6 +1352,17 @@ rm tools/probe-areas.js
   /* La banda de las catorce áreas: una línea de nombres, sin cajas. */
 ```
 
+4. Y en el mismo archivo, la banda todavía lleva la clase `areas` de la sección
+   vieja, que ya no tiene ninguna regla. Quítale el nombre suelto:
+
+```astro
+          <ul class="areas areas--linea">
+```
+→
+```astro
+          <ul class="areas--linea">
+```
+
 > Y comprueba que ninguna otra sonda apunte a una sección que ya no está:
 > `grep -rn "querySelector('#" tools/` no debe devolver `#areas`.
 
