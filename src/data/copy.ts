@@ -3,7 +3,7 @@
  *
  * Reglas aplicadas (copy.md, copy-voice.md):
  *  - El h1 nombra la categoría y el lugar, no es una lema.
- *  - Un dato duro en la primera pantalla: los 24 estados, los 4 servicios.
+ *  - Un dato duro en la primera pantalla: las zonas, las áreas y el año.
  *  - Cada encabezado tiene un sustantivo.
  *  - Los botones son verbo + objeto. Nunca "Learn more", "Descubre", "Explora".
  *  - Nada inventado: los servicios, las orientaciones, las áreas y los recursos

@@ -57,7 +57,10 @@ ok(
   canales.every((c) => c.url.startsWith("https://")),
   "canales: todas las direcciones empiezan por https://"
 );
-ok(/@/.test(correo), "correo: falta la dirección de correo de la organización");
+ok(
+  correo === "rcc.envenezuela@gmail.com",
+  "correo: no es el correo de la organización (dossier §3.7)"
+);
 
 /* ── 7. El lema: el del ciclo, y solo ese ────────────────────────────────── */
 ok(
@@ -75,7 +78,14 @@ const recorrer = (dir) =>
     if (n === "node_modules" || n === "dist" || n === ".git") return [];
     return statSync(p).isDirectory() ? recorrer(p) : [p];
   });
-const fuentes = recorrer(join(raiz, "src")).filter((p) => [".astro", ".ts", ".css"].includes(extname(p)));
+/* El alcance del escaneo: src/ es nuestro código y public/brand/ es la capa de
+   marca propia; las dos se vigilan, salvo marca.css, que es donde viven los hex
+   por diseño. public/assets/ es el kit de diseño de terceros: no es código
+   nuestro y queda fuera. */
+const fuentes = [
+  ...recorrer(join(raiz, "src")),
+  ...recorrer(join(raiz, "public", "brand")),
+].filter((p) => [".astro", ".ts", ".css"].includes(extname(p)));
 const marca = join(raiz, "public", "brand", "marca.css");
 for (const f of fuentes) {
   /* El meta theme-color es la única excepción: lleva el blanco de la marca
@@ -92,6 +102,15 @@ for (const f of fuentes) {
   ok(!/Zona Sur/i.test(txt), `${f.replace(raiz + "/", "")}: «Zona Sur» no está verificada como sexta zona`);
   ok(!/Tierra de Gracia/i.test(txt), `${f.replace(raiz + "/", "")}: «Tierra de Gracia» no es un lema de la RCCRNV`);
   ok(!/\b0?4\d{2}[-\s]?\d{3}[-\s]?\d{4}\b/.test(txt), `${f.replace(raiz + "/", "")}: hay un teléfono en formato real`);
+  /* Criterio: «red», «barca» y «mar adentro» son vocabulario propio de la
+     organización (dossier §3.8) y pueden aparecer; lo que no puede aparecer es la
+     frase del lema del ciclo anterior, «Lleva la barca mar adentro y echen las redes
+     para pescar (Lc 5,4b)». Por eso el patrón busca las frases y la cita, no la
+     palabra suelta. */
+  ok(
+    !/redes para pescar|barca mar adentro|lc\s*5,?\s*4b?/i.test(txt),
+    `${f.replace(raiz + "/", "")}: el lema del ciclo anterior (Lc 5,4b) no puede aparecer`
+  );
 }
 
 /* ── Resultado ───────────────────────────────────────────────────────────── */
