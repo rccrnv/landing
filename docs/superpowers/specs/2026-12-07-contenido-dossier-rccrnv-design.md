@@ -210,4 +210,4 @@ export const lema = { texto: "«Glorifica al Señor Jerusalén, a tu Dios alaba,
 | P5 | La invitación de colaborador a `rccrnv/landing` sigue pendiente en la API (responde 404 al aceptarla): el repo está vacío y el build de la plataforma falla | August |
 | P6 | No hay dominio institucional: el destino (`rccrnv.com` está en un hosting vacío, `rccvenezuela.com` está en venta) se decide aparte | August |
 | P7 | El correo `rcc.envenezuela@gmail.com` ya se publica, pero sin confirmar que siga vigente | La organización |
-| P8 | **Nuevo:** el texto secundario va a 6.22:1 (`--muted`), por debajo del 7:1 que pide el spec. Se mantiene por coherencia con los bloques que ya estaban en producción; decidir si se sube de tono | August |
+| P8 | **Resuelto el 7/12/26:** el texto secundario se queda en 6.22:1 (`--muted`). August acepta el valor: es el color secundario del kit y el que ya usa toda la página, incluidos los bloques que estaban en producción. Los títulos y las etiquetas sí van en el acento (10.58:1) | — |
