@@ -90,7 +90,17 @@ window.__checkRcc = async function (url, sizes) {
       const h1 = hero.querySelector("h1");
       if (h1) {
         const lh = parseFloat(getComputedStyle(h1).lineHeight);
-        const lines = Math.round(h1.getBoundingClientRect().height / lh);
+        // líneas reales: se agrupan los rects del texto por línea base. Medir
+        // la altura de la caja contaría el padding del h1 como una línea más.
+        const rng = doc.createRange();
+        rng.selectNodeContents(h1);
+        const tops = [];
+        for (const r of rng.getClientRects()) {
+          if (!tops.some((t) => Math.abs(t - r.top) < Math.max(4, lh * 0.4))) {
+            tops.push(r.top);
+          }
+        }
+        const lines = tops.length;
         if (lines > 3) F("hero-lines", `h1 en ${lines} líneas`);
         const h1r = h1.getBoundingClientRect();
         if (h1r.bottom > h - 24) {

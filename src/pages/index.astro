@@ -31,44 +31,46 @@ import { servicios, orientaciones, areas, recursos, datos } from "../data/copy";
 
   <main id="top">
     <!-- ═══ HERO ═══
-         Tipográfico: sin fotografía. El h1 arriba, alineado a la línea del
-         contenido, y los hechos de la red al pie del hero, bajo un filete.
-         El hero ocupa la primera pantalla y solo la primera. -->
-    <section class="hero hero--statement" data-enter aria-labelledby="hero-h">
+         Editorial: el titular enorme llena la pantalla y el pie lleva el dato,
+         las acciones y los hechos de la red. Sin fotografía: el tipo es la
+         imagen. El hero ocupa la primera pantalla y solo la primera. -->
+    <section class="hero hero--editorial" data-enter aria-labelledby="hero-h">
       <div class="wrap">
         <div class="hero-text hero__in">
-          <div class="hero__text">
-            <p class="hero__kicker">
-              <span class="pincela" aria-hidden="true"><i></i><i></i><i></i></span>
-              Renovación Carismática · Red Nacional Venezuela
-            </p>
-            <h1 id="hero-h">Grupos de oración en los 24 estados</h1>
-            <p class="hero__lead">
-              Cuatro servicios nacionales y una guía de servicio común para los
-              grupos de oración de todo el país.
-            </p>
-            <div class="btn-row">
-              <a class="btn btn--primary" href="#servicios">
-                Ver los servicios nacionales
-                <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-                  <path class="m-arrow__stem" d="M1 6h8"></path>
-                  <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
-                </svg>
-              </a>
-              <a class="btn btn--secondary" href="#contacto">Encuentra tu grupo</a>
-            </div>
-          </div>
+          <p class="hero__kicker">
+            Renovación Carismática · Red Nacional Venezuela
+          </p>
+          <h1 id="hero-h">Grupos de oración <br class="br-ancho" />en los 24 estados</h1>
 
-          <dl class="hero__facts">
-            {
-              datos.map((d) => (
-                <div>
-                  <dt>{d.etiqueta}</dt>
-                  <dd>{d.valor}</dd>
-                </div>
-              ))
-            }
-          </dl>
+          <div class="grid hero__foot">
+            <div class="span-6">
+              <p class="hero__lead">
+                Cuatro servicios nacionales y una guía de servicio común para
+                los grupos de oración de todo el país.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn--primary" href="#servicios">
+                  Ver los servicios nacionales
+                  <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                    <path class="m-arrow__stem" d="M1 6h8"></path>
+                    <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
+                  </svg>
+                </a>
+                <a class="btn btn--secondary" href="#contacto">Encuentra tu grupo</a>
+              </div>
+            </div>
+
+            <dl class="hero__facts hero__facts--col span-5 start-8">
+              {
+                datos.map((d) => (
+                  <div>
+                    <dt>{d.etiqueta}</dt>
+                    <dd>{d.valor}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
         </div>
       </div>
     </section>
@@ -142,54 +144,53 @@ import { servicios, orientaciones, areas, recursos, datos } from "../data/copy";
       </div>
     </section>
 
-    <!-- ═══ ÁREAS DE SERVICIO ═══
-         Seis áreas en tres columnas, el mismo recurso de bloque. Una
-         pantalla. -->
+    <!-- ═══ ÁREAS Y RECURSOS ═══
+         Una pantalla: las áreas de servicio a la izquierda, lo que la red
+         publica a la derecha. Separación por aire y filete, nunca por una
+         regla entre secciones. -->
     <section class="section" id="areas" aria-labelledby="areas-h">
       <div class="wrap">
         <div class="section-head">
-          <p class="t-label">Áreas de servicio</p>
-          <h2 id="areas-h">Seis áreas donde la red sirve</h2>
+          <p class="t-label">Áreas de servicio y recursos</p>
+          <h2 id="areas-h">Dónde sirve la red y qué publica</h2>
           <p>
             Cada área tiene su responsable, su equipo y su forma de acompañar a
-            los grupos de su zona.
+            los grupos de su zona. La red publica además los materiales con los
+            que se forman los grupos y sus líderes.
           </p>
         </div>
 
-        <ul class="areas">
-          {
-            areas.map((a, i) => (
-              <li class="area">
-                <span class="area__n num t-label">{String(i + 1).padStart(2, "0")}</span>
-                <h4>{a.titulo}</h4>
-                <p>{a.texto}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
+        <div class="areas-grid">
+          <div class="group">
+            <h3 class="sub">Seis áreas donde la red sirve</h3>
+            <ul class="areas">
+              {
+                areas.map((a, i) => (
+                  <li class="area">
+                    <span class="area__n num t-label">{String(i + 1).padStart(2, "0")}</span>
+                    <h4>{a.titulo}</h4>
+                    <p>{a.texto}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
 
-    <!-- ═══ RECURSOS ═══
-         Lo que la red publica para sus grupos. Una pantalla. -->
-    <section class="section" id="recursos" aria-labelledby="recursos-h">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="t-label">Recursos</p>
-          <h2 id="recursos-h">Lo que la red publica para sus grupos</h2>
+          <div class="group">
+            <h3 class="sub">Lo que la red publica</h3>
+            <ul class="recursos" id="recursos">
+              {
+                recursos.map((r) => (
+                  <li class="recurso">
+                    <h3>{r.titulo}</h3>
+                    <p class="t-label">{r.tipo}</p>
+                    <p>{r.texto}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
         </div>
-
-        <ul class="recursos">
-          {
-            recursos.map((r) => (
-              <li class="recurso">
-                <h3>{r.titulo}</h3>
-                <p class="t-label">{r.tipo}</p>
-                <p>{r.texto}</p>
-              </li>
-            ))
-          }
-        </ul>
       </div>
     </section>
   </main>
@@ -199,11 +200,53 @@ import { servicios, orientaciones, areas, recursos, datos } from "../data/copy";
 
 <style>
   /* ── Hero ────────────────────────────────────────────────────────────────
-     Tipográfico: la caja de palabras vive sobre el suelo plano (el kit
-     reserva los grounds con imagen para páginas técnicas) y los hechos de la
-     red se anclan al pie, bajo un filete. */
-  .hero__kicker .pincela {
-    margin-right: 2px;
+     El titular del hero editorial: dos líneas que llenan la pantalla. El kit
+     usa 156px para su grotesk; Montserrat es más ancha, así que el tamaño
+     baja a 124 para que "Grupos de oración" quepa en una línea. */
+  :root {
+    --ly-h1-rcc: clamp(40px, 8vw + 4px, 124px);
+  }
+  .hero--editorial h1 {
+    font-size: var(--ly-h1-rcc);
+    letter-spacing: -0.035em;
+  }
+  /* La premisa (el nombre completo de la red) sube de peso visual: es la
+     primera línea que se lee y sustituye al logo como firma del bloque. */
+  .hero--editorial .hero__kicker {
+    font-size: clamp(17px, 1.1vw + 11px, 24px);
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  /* El salto de línea del titular solo existe en las pantallas anchas: en
+     teléfono el texto fluye solo y el titular baja a tres líneas. */
+  .br-ancho {
+    display: inline;
+  }
+  /* Los hechos van en columna (etiqueta a la izquierda, valor a la derecha,
+     con filete entre fila y fila), al pie del hero junto a las acciones. */
+  .hero__foot .hero__facts--col {
+    margin-top: 0;
+  }
+  @media (max-width: 639px) {
+    /* En teléfono el titular deja de partirse en dos líneas: el texto fluye
+       y ocupa tres, que es el máximo que admite el kit. */
+    .hero--editorial h1 {
+      font-size: clamp(32px, 10vw, 44px);
+    }
+    .br-ancho {
+      display: none;
+    }
+    .hero__foot .hero__facts--col {
+      margin-top: var(--s-7);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--gutter);
+    }
+    .hero__foot .hero__facts--col > div {
+      display: grid;
+      gap: var(--s-1);
+      justify-content: start;
+    }
   }
 
   /* ── Servicios ──────────────────────────────────────────────────────────
@@ -233,8 +276,8 @@ import { servicios, orientaciones, areas, recursos, datos } from "../data/copy";
   }
   .servicio p:last-child {
     color: var(--muted);
-    font-size: var(--t-body);
-    line-height: 1.55;
+    font-size: var(--t-lead);
+    line-height: 1.5;
   }
 
   /* ── Guía de servicio ───────────────────────────────────────────────────
@@ -256,10 +299,10 @@ import { servicios, orientaciones, areas, recursos, datos } from "../data/copy";
   .mo-wh__text {
     font-family: var(--font-display);
     font-weight: var(--display-weight);
-    font-size: var(--t-h3);
-    line-height: 1.45;
+    font-size: clamp(26px, 2.6vw + 14px, 40px);
+    line-height: 1.35;
     letter-spacing: -0.015em;
-    max-width: 28ch;
+    max-width: 22ch;
     margin-top: var(--s-6);
   }
   .mo-wh__text strong {
@@ -290,20 +333,39 @@ import { servicios, orientaciones, areas, recursos, datos } from "../data/copy";
     grid-column: 2;
     font-family: var(--font-display);
     font-weight: var(--display-weight);
-    font-size: var(--t-body);
-    line-height: 1.35;
+    font-size: var(--t-card);
+    line-height: 1.3;
     letter-spacing: -0.01em;
     hyphens: none;
   }
   .orientacion p:last-child {
     grid-column: 2;
     color: var(--muted);
-    font-size: var(--t-small);
+    font-size: var(--t-body);
     line-height: 1.5;
   }
 
-  /* ── Áreas ──────────────────────────────────────────────────────────────
-     Tres columnas a partir de 1024, dos en tableta, una en teléfono. */
+  /* ── Áreas y recursos ───────────────────────────────────────────────────
+     Dos columnas: las áreas a la izquierda (tres columnas de bloques), lo que
+     la red publica a la derecha. Sin caja: solo el aire y el filete. */
+  .areas-grid {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+  .areas-grid .group {
+    display: grid;
+    gap: var(--s-5);
+    align-content: start;
+  }
+  .sub {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--t-card);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
   .areas {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -327,24 +389,23 @@ import { servicios, orientaciones, areas, recursos, datos } from "../data/copy";
     grid-column: 2;
     font-family: var(--font-display);
     font-weight: var(--display-weight);
-    font-size: var(--t-body);
-    line-height: 1.4;
+    font-size: var(--t-card);
+    line-height: 1.35;
     letter-spacing: -0.005em;
     hyphens: none;
   }
   .area p:last-child {
     grid-column: 2;
     color: var(--muted);
-    font-size: var(--t-small);
+    font-size: var(--t-body);
     line-height: 1.5;
   }
 
   /* ── Recursos ───────────────────────────────────────────────────────────
-     Cuatro en una fila a partir de 1280; dos en tableta, uno en teléfono. */
+     Una columna en la banda derecha: el bloque con filete y tipo. */
   .recursos {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: var(--gutter);
+    grid-template-columns: 1fr;
     row-gap: 0;
   }
   .recurso {
@@ -367,16 +428,23 @@ import { servicios, orientaciones, areas, recursos, datos } from "../data/copy";
   }
   .recurso p:last-child {
     color: var(--muted);
-    font-size: var(--t-small);
+    font-size: var(--t-body);
     line-height: 1.5;
   }
 
   /* ── Teléfono y tableta ────────────────────────────────────────────────
-     1024 a 1279: dos servicios por fila. 768 a 1023: los servicios en una
+     1024 a 1279: dos servicios por fila. 640 a 1023: los servicios en una
      columna, las listas a dos columnas. 640 a 767: una columna. */
   @media (max-width: 1279px) {
     .servicio {
       grid-column: span 6;
+    }
+    .areas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .recursos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--gutter);
     }
   }
   @media (max-width: 1023px) {
@@ -387,16 +455,25 @@ import { servicios, orientaciones, areas, recursos, datos } from "../data/copy";
     .guia__lista {
       grid-column: 1 / -1;
     }
-    .orientaciones,
-    .areas,
-    .recursos {
+    .orientaciones {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .areas-grid {
+      grid-template-columns: 1fr;
+      row-gap: var(--s-7);
     }
   }
   @media (max-width: 767px) {
     .orientaciones,
-    .areas,
     .recursos {
+      grid-template-columns: 1fr;
+    }
+    .areas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 639px) {
+    .areas {
       grid-template-columns: 1fr;
     }
   }
