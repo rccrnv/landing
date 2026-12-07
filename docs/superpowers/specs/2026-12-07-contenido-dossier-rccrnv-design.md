@@ -209,3 +209,4 @@ export const lema = { texto: "«Glorifica al Señor Jerusalén, a tu Dios alaba,
 | P4 | «Red de Intercesión Nacional» y «Servicio Nacional de Liberación» vienen del sitio viejo; el dossier no los verifica. Se mantienen y se marcan | La organización |
 | P5 | El repositorio `rccrnv/landing` está vacío porque falta permiso de escritura para `faugustdev`; el build de la plataforma falla mientras tanto | August |
 | P6 | No hay dominio institucional: el destino (`rccrnv.com` está en un hosting vacío, `rccvenezuela.com` está en venta) se decide aparte | August |
+| P7 | El correo `rcc.envenezuela@gmail.com` está documentado (dossier §3.7) pero sin fecha: hay que confirmar que sigue vigente antes de publicarlo como «Escríbenos» | La organización |
