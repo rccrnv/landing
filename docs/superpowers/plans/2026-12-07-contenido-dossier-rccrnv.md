@@ -693,11 +693,20 @@ git commit -m "Hero: los hechos verificados de la red y el lema desde un solo m�
 
 - [ ] **Step 1: Añade la sección después de la guía**
 
-Primero, en `src/pages/index.astro`, amplía el import de `../data/red`:
+Primero, en `src/pages/index.astro`, amplía el import de `../data/red` **con un
+alias**. La razón: la sección `#areas` que sigue en pantalla (la que se
+sustituye en la Task 5) usa todavía las seis áreas antiguas con su texto, que
+vienen de `../data/copy`; las catorce de la banda nueva vienen de `../data/red`.
 
 ```ts
-import { datos, servicios, estructura, areas } from "../data/red";
+import { datos, servicios, estructura, areas as areasServicio } from "../data/red";
+import { orientaciones, recursos } from "../data/publicacion";
+import { areas } from "../data/copy";
 ```
+
+Las catorce áreas de la banda se leen con `areasServicio`. En la Task 5, cuando
+la sección de áreas desaparezca, el alias sobra: el import vuelve a ser `areas`
+a secas.
 
 Después, justo después del `</section>` que cierra la sección
 de la guía (`id="guia"`) y antes de la sección de áreas, inserta:
@@ -741,7 +750,7 @@ de la guía (`id="guia"`) y antes de la sección de áreas, inserta:
           <h3 class="sub">Catorce áreas de servicio</h3>
           <ul class="areas areas--linea">
             {
-              areas.map((a) => (
+              areasServicio.map((a) => (
                 <li>{a.titulo}</li>
               ))
             }
@@ -896,6 +905,9 @@ import { datos, servicios, estructura, areas, zonas } from "../data/red";
 
 (la línea `import { areas } from "../data/copy";` desaparece: a partir de aquí
 las áreas son las catorce del módulo nuevo).
+
+Y en la banda de la sección de organización, el alias se queda sin alias: donde
+decía `areasServicio.map` ahora dice `areas.map`.
 
 Después, sustituye el bloque completo de la sección de áreas
 (`<section class="section" id="areas" ...> … </section>`) por:
