@@ -596,6 +596,18 @@ import { orientaciones, recursos } from "../data/publicacion";
     line-height: 1.5;
   }
 
+  /* El kit deja que la sección crezca entre 640 y 1279 px; a partir de 1280 la
+     fija a una pantalla exacta, y el contenido que no cabe se sale encima de la
+     sección siguiente. Con una pantalla baja (1280×720, muy común en un
+     portátil) eso se ve. Aquí las secciones crecen siempre: si el contenido
+     cabe, la sección mide una pantalla exacta; si no cabe, crece, nunca se
+     solapa. Es el mismo patrón que el pie ya usa. El hero queda fuera: tiene
+     que medir la primera pantalla y solo la primera. */
+  main > :is(section, .section):not(.hero, .section--hero) {
+    height: auto;
+    min-height: calc(var(--h, 1) * 100svh);
+  }
+
   /* ── Teléfono y tableta ────────────────────────────────────────────────
      1024 a 1279: dos servicios por fila. 640 a 1023: los servicios en una
      columna, las listas a dos columnas. 640 a 767: una columna. */
