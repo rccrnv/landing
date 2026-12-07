@@ -1401,7 +1401,7 @@ como están salvo donde se dice lo contrario:
 cd /Users/august/Dev/personal/RCC/rccrnv-web
 node tools/check-datos.mjs
 node .agents/skills/design-taste-frontend/scripts/copy-lint.mjs src/pages/index.astro --kind service
-node .agents/skills/design-taste-frontend/scripts/copy-lint.mjs src/components --kind service
+node .agents/skills/design-taste-frontend/scripts/copy-lint.mjs src/components/SiteFooter.astro src/components/SiteHeader.astro --kind service
 npx astro build
 git status --short
 ```
