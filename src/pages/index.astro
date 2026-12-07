@@ -21,12 +21,13 @@ import Base from "../layouts/Base.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { datos, servicios } from "../data/red";
+import { lema } from "../data/lema";
 import { orientaciones, recursos } from "../data/publicacion";
 import { areas } from "../data/copy";
 ---
 
 <Base
-  title="Renovación Carismática Red Nacional Venezuela"
+  title="Renovación Carismática Católica Red Nacional Venezuela"
   description="Una red de grupos de oración en cinco zonas de Venezuela, con sus cuatro servicios nacionales y una guía de servicio común."
 >
   <SiteHeader />
@@ -54,16 +55,14 @@ import { areas } from "../data/copy";
             />
           </div>
 
-          <h1 id="hero-h" class="hero__lema">
-            «Glorifica al Señor Jerusalén, a tu Dios alaba, oh Sión»
-          </h1>
-          <p class="hero__cita">(Sal 147,12)</p>
+          <h1 id="hero-h" class="hero__lema">{lema.texto}</h1>
+          <p class="hero__cita">{lema.cita}</p>
 
           <div class="grid hero__foot">
             <div class="span-6">
               <p class="hero__lead">
-                Cuatro servicios nacionales y una guía de servicio común para
-                los grupos de oración de todo el país.
+                Una red de grupos de oración en cinco zonas del país, con cuatro
+                servicios nacionales y una guía de servicio común.
               </p>
               <div class="btn-row">
                 <a class="btn btn--primary" href="#servicios">
