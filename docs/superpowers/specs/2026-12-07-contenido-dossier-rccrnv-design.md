@@ -1,7 +1,7 @@
 # Diseño: el contenido del dossier en la home de RCCRNV
 
 - **Fecha:** 2026-12-07
-- **Estado:** aprobado por August (mapa de 7 pantallas) · pendiente su revisión de este documento
+- **Estado:** aprobado por August (mapa de seis pantallas) · pendiente su revisión de este documento
 - **Alcance:** solo la home (`/`). Sin subpáginas.
 - **Fuente de contenido:** `~/Dev/Obsidian/August/03 Recursos/Renovación Carismática Católica en Venezuela - Dossier.md` y sus anexos A y B.
 
@@ -11,9 +11,13 @@
 
 La home actual se montó con el copy del sitio viejo de la organización. El dossier
 (compilado hoy) trae el contenido que faltaba: la estructura real de la red, las
-cinco zonas, las catorce áreas, los cuatro pilares del año, los tres valores y los
-canales oficiales. La web es además el **primer sitio institucional** de la
-organización: hasta hoy ningún dominio institucional resolvía (dossier §7).
+cinco zonas, las catorce áreas y los canales oficiales. La web es además el
+**primer sitio institucional** de la organización: hasta hoy ningún dominio
+institucional resolvía (dossier §7).
+
+Los cuatro pilares y los tres valores del documento «RCC RNV 2026» **no entran**:
+el lema del ciclo cambió en el ANASER 2026 y ese documento pertenece al ciclo
+anterior (decisión de August, 2026-12-07). La home se queda en seis pantallas.
 
 ## 2. Regla de citación (la que gobierna todo este diseño)
 
@@ -37,7 +41,7 @@ Las tres consecuencias concretas:
    2026-12-07). Lc 5,4b («Lleva la barca mar adentro…») era el lema del ciclo
    anterior y **no aparece en la web**.
 
-## 3. Las siete pantallas
+## 3. Las seis pantallas
 
 Cada sección mide una pantalla (regla del kit), lleva un solo h2 y usa el mismo
 bloque de la página: filete de 1 px, número en el acento, título, texto.
@@ -47,46 +51,17 @@ bloque de la página: filete de 1 px, número en el acento, título, texto.
 | 1 | Hero | — | Premisa «Renovación Carismática Católica · Red Nacional Venezuela», isotipo oficial con sombra, lema (Sal 147,12), lead, tres hechos | Dossier + decisión de August |
 | 2 | Servicios nacionales | `#servicios` | Los cuatro servicios, textos corregidos | 2 de 4 verificados (§3.2) |
 | 3 | Guía de servicio | `#guia` | La guía + las cinco orientaciones, con el momento del «orden» | Sitio viejo (sin cambios) |
-| 4 | **El año** (nueva) | `#anio` | Cuatro pilares con su meta + tres valores con su «por qué ahora» | *RCC RNV 2026 — Misión, Visión y Valores* (§3.8) |
-| 5 | **La organización** (nueva) | `#organizacion` | La cadena de los seis niveles + quién coordina + las catorce áreas | Dossier §3.2, §3.3, §3.9 y Anexo A |
-| 6 | Zonas + recursos | `#zonas` | Cinco zonas (sin ciudades) + lo que la red publica | Dossier §3.4 |
-| 7 | Cierre | `#contacto` | «Encuentra tu grupo», correo y los tres canales | Dossier §3.7 |
+| 4 | **La organización** (nueva) | `#organizacion` | La cadena de los seis niveles + quién coordina + las catorce áreas | Dossier §3.2, §3.3, §3.9 y Anexo A |
+| 5 | Zonas + recursos | `#zonas` | Cinco zonas (sin ciudades) + lo que la red publica | Dossier §3.4 |
+| 6 | Cierre | `#contacto` | «Encuentra tu grupo», correo y los tres canales | Dossier §3.7 |
 
-El nav pasa a **Servicios · Guía de servicio · Año 2026 · Organización · Zonas**
-(cinco entradas, todas de un solo tema). Se mantiene la etiqueta de dos palabras
-en «Guía de servicio», que ya está en producción: es una desviación consciente de
-la regla del kit de «una sola palabra por entrada», aceptada porque el nombre de
-la sección es el de la organización.
+El nav pasa a **Servicios · Guía de servicio · Organización · Zonas** (cuatro
+entradas, todas de un solo tema). Se mantiene la etiqueta de dos palabras en
+«Guía de servicio», que ya está en producción: es una desviación consciente de la
+regla del kit de «una sola palabra por entrada», aceptada porque el nombre de la
+sección es el de la organización.
 
-### 3.1 Pantalla 4 — El año (nueva)
-
-**Etiqueta:** `Año 2026` · **h2:** `Los cuatro pilares de la red`
-
-Bloque izquierdo (7 columnas), los cuatro pilares con su meta literal:
-
-| Nº | Pilar | Meta |
-|---|---|---|
-| 01 | Reparar la red | «Una red sin agujeros donde la unidad sea nuestra mayor fuerza» |
-| 02 | Consolidar la barca | «Una RCC RNV firme que no se hunda con el peso de las nuevas conversiones y el crecimiento de los que ya están» |
-| 03 | Aprender a pescar | «Servidores competentes, creativos y ungidos que saben dónde y cómo lanzar la red» |
-| 04 | Lanzar la red | «Una pesca milagrosa que sea reconocida como verdadero "milagro del Señor", y llene las barcas» |
-
-Bloque derecho (5 columnas), los tres valores con su «por qué ahora»:
-
-| Valor | Por qué ahora |
-|---|---|
-| Reconciliación | «Porque una red rota pierde los peces» |
-| Unidad | «Porque una barca dividida se hunde bajo la presión de las olas» |
-| Renovación | «Porque para pescar hay que "Aprender a Pescar", y en el 2026 necesitamos mentes y corazones renovados» |
-
-Encabezado de la banda derecha: `Los valores del año`.
-
-> **Punto abierto (P1).** Estos cuatro pilares son del documento «RCC RNV 2026»,
-> cuyo lema es Lc 5,4b; el lema del hero cambió en el ANASER 2026 (noviembre).
-> August debe confirmar que los pilares siguen vigentes; si no, la pantalla 4 se
-> retira y la home vuelve a seis pantallas. No se cambia el copy por cuenta propia.
-
-### 3.2 Pantalla 5 — La organización (nueva)
+### 3.1 Pantalla 4 — La organización (nueva)
 
 **Etiqueta:** `Organización` · **h2:** `Cómo está organizada la red`
 
@@ -107,8 +82,11 @@ La cadena, seis bloques numerados en dos columnas de tres (span 6):
 
 Debajo, una línea de **quién es quién** con lo único verificado: «Coordinación
 Nacional: **Nasyuris Hernández**, desde noviembre de 2026, elegida por dos años
-bajo la guía de los obispos asesores.» (No se nombran los asesores: el de 2026
-cambió y sus nombres no están verificados — dossier §3.5 y §10.17.)
+bajo la guía de los obispos asesores.»
+
+> No se nombran los asesores: el nacional cambió en 2026 y sus nombres no están
+> verificados (dossier §3.5 y §10.17). Se nombran los cargos, no las personas sin
+> fuente.
 
 Debajo de eso, la banda secundaria con los **catorce nombres de área de servicio**:
 Juvenil · Familia · Comunidades · Comunicación · Social · Vocacional · Infantil ·
@@ -121,7 +99,7 @@ Koinonia · Medios de Comunicación · Parresía.
 > banda es secundaria y **se puede quitar** si August prefiere solo la cadena; el
 > número «14» del hero depende de ella.
 
-### 3.3 Pantalla 6 — Zonas + recursos
+### 3.2 Pantalla 5 — Zonas + recursos
 
 **Etiqueta:** `Zonas` · **h2:** `Cinco zonas para todo el país`
 
@@ -140,7 +118,7 @@ Derecha (5 columnas): `Lo que la red publica` con los cuatro recursos que ya
 tenía la home (Orientaciones pastorales · Materiales formativos · Biblioteca ·
 Radio RCC).
 
-### 3.4 Pantalla 7 — Cierre con los canales reales
+### 3.3 Pantalla 6 — Cierre con los canales reales
 
 El cierre actual promete «escríbenos con tu ciudad» sin decir a quién ni por
 dónde. Ahora:
@@ -162,7 +140,7 @@ grupos de oración en cinco zonas.» (fuera «los 24 estados»).
 
 ```
 src/data/red.ts          datos, servicios, zonas, areas, estructura
-src/data/ano.ts          lema, pilares, valores
+src/data/lema.ts         lema (texto y cita)
 src/data/publicacion.ts  orientaciones, recursos, canales
 ```
 
@@ -180,6 +158,9 @@ export const servicios = [ { n, titulo, texto } ];        // 4
 export const zonas = [ { n, titulo } ];                    // 5, sin ciudad
 export const areas = [ { titulo } ];                       // 14
 export const estructura = [ { n, titulo, texto } ];        // 6
+
+// lema.ts
+export const lema = { texto: "«Glorifica al Señor Jerusalén, a tu Dios alaba, oh Sión»", cita: "(Sal 147,12)" };
 ```
 
 ## 5. Reglas de diseño que se añaden (`DESIGN.md`)
@@ -190,19 +171,18 @@ export const estructura = [ { n, titulo, texto } ];        // 6
 2. **Nada que no esté verificado.** Toda cifra, nombre o fecha sale del dossier
    verificado o del sitio viejo de la propia organización, y en el spec queda
    anotada su fuente.
-3. **El lema del hero es un dato de ciclo, no un adorno:** si la organización
-   cambia de lema en la ANASER, se cambia en `src/data/ano.ts` y en un solo sitio.
-4. **Las palabras del año van literales.** Los pilares y los valores se citan
-   textualmente del documento de la organización; el copy de la web no los
-   reescribe.
+3. **El lema es un dato de ciclo, no un adorno:** si la organización cambia de
+   lema en la ANASER, se cambia en `src/data/lema.ts` y en un solo sitio.
+4. **El copy del sitio viejo no se reescribe:** las orientaciones y los recursos
+   se conservan tal como estaban, porque son contenido de la propia organización.
 
 ## 6. Verificación
 
 | Comprobación | Criterio |
 |---|---|
 | `node tools/run-check.js` | 0 hallazgos en 1440×900, 1024×768, 768×1024 y 390×844 |
-| Altura de sección | Las 7 secciones miden una pantalla a 1440×900; en tableta y móvil crecen, nunca se solapan |
-| Bloque repetido | Las 7 pantallas usan el mismo bloque (filete + número + título + texto) |
+| Altura de sección | Las 6 secciones miden una pantalla a 1440×900; en tableta y móvil crecen, nunca se solapan |
+| Bloque repetido | Las 6 pantallas usan el mismo bloque (filete + número + título + texto) |
 | `copy-lint` | 0 FAIL (los `═══` de los comentarios son un falso positivo conocido) |
 | `astro build` | 1 página, sin avisos |
 | Contraste | Ningún texto nuevo baja de 7:1 sobre su fondo; etiquetas, 4.5:1 |
@@ -212,6 +192,8 @@ export const estructura = [ { n, titulo, texto } ];        // 6
 
 - Subpáginas (ANASER, historia, estructura completa, bibliotecas).
 - Timeline institucional y cifras históricas.
+- Los cuatro pilares y los tres valores del documento 2026 (pertenecen al ciclo
+  anterior).
 - Formularios, newsletter, mapa de grupos.
 - Migración del contenido del sitio viejo más allá de lo listado aquí.
 - Publicación: el repo `rccrnv/landing` sigue esperando permiso de escritura
@@ -221,7 +203,7 @@ export const estructura = [ { n, titulo, texto } ];        // 6
 
 | # | Pendiente | Quién |
 |---|---|---|
-| P1 | ¿Los cuatro pilares siguen vigentes tras el ANASER 2026? Si no, se retira la pantalla 4 | August / la organización |
+| P1 | ~~¿Los cuatro pilares siguen vigentes?~~ **Resuelto el 7/12/26**: no; la pantalla del año se retira y la home queda en seis pantallas | — |
 | P2 | «Comunicación» y «Medios de Comunicación» figuran por separado; «M.C.S.» no está desplegada. Se muestran tal cual hasta que la organización lo aclare | La organización |
 | P3 | La banda de las catorce áreas es secundaria y puede quitarse (y con ella, el «14» del hero) | August |
 | P4 | «Red de Intercesión Nacional» y «Servicio Nacional de Liberación» vienen del sitio viejo; el dossier no los verifica. Se mantienen y se marcan | La organización |
