@@ -21,7 +21,7 @@ Copiados literalmente del spec (`docs/superpowers/specs/2026-12-07-contenido-dos
 - **No se afirma nada del §10 del dossier** (lo no verificado): ni cifras de fieles o grupos, ni «Región Bolivariana» como zona, ni «Zona Sur» como sexta zona, ni la directiva nacional completa, ni el significado de RIN o M.C.S.
 - **Sin teléfono real**: `04xx-xxxxxxx` no aparece en el código. El correo es el de la organización (`rcc.envenezuela@gmail.com`, dossier §3.7), verificado con el cliente antes de publicar (spec P7).
 - **El copy del sitio viejo no se reescribe**: orientaciones y recursos se conservan tal cual.
-- **Verificación obligatoria antes de cada commit:** `node tools/check-datos.mjs` en verde, `copy-lint` con 0 FAIL, `astro build` limpio y el arnés con 0 hallazgos en 1440×900, 1024×768, 768×1024 y 390×844. La comprobación de datos está en verde desde el final de la Task 2: por eso las tres frases con «24 estados» se quitan allí y no en las tareas 3 y 6.
+- **Verificación obligatoria antes de cada commit:** `node tools/check-datos.mjs` en verde, `copy-lint` con 0 FAIL, `astro build` limpio y el arnés con 0 hallazgos en 1440×900, 1024×768, 768×1024 y 390×844. La comprobación de datos está en verde desde el final de la Task 2: por eso las tres frases con «24 estados» se quitan allí y no en las tareas 3 y 6. **Ningún commit deja el build roto:** `src/data/copy.ts` sobrevive hasta la Task 5, que es cuando su sección desaparece.
 - **El texto de cuerpo usa `--muted`** (6.22:1 sobre el blanco), igual que los bloques ya en producción (servicios, orientaciones, recursos). El spec pide 7:1 para el texto nuevo: se cumple en etiquetas y titulares (10.58:1 en el acento), pero el secundario queda por debajo y queda anotado como pendiente (spec, P8).
 
 ---
@@ -34,7 +34,7 @@ Copiados literalmente del spec (`docs/superpowers/specs/2026-12-07-contenido-dos
 | `src/data/red.ts` | Crear | La organización de la red: hechos del hero, servicios, zonas, áreas, cadena de niveles |
 | `src/data/lema.ts` | Crear | El lema del ciclo y su cita |
 | `src/data/publicacion.ts` | Crear | Lo que la organización publica y por dónde: orientaciones, recursos, canales, correo |
-| `src/data/copy.ts` | Borrar | Lo sustituyen los tres módulos anteriores |
+| `src/data/copy.ts` | Borrar (Task 5) | Lo sustituyen los tres módulos anteriores; sobrevive hasta que la sección de áreas se cambia |
 | `src/pages/index.astro` | Modificar | Hero con los hechos verificados, sección de organización, sección de zonas, lead y metadatos |
 | `src/components/SiteHeader.astro` | Modificar | Las cuatro entradas del nav |
 | `src/components/SiteFooter.astro` | Modificar | Cierre con el correo y los canales, columnas del pie, lede |
@@ -431,14 +431,37 @@ export const canales = [
 export const correo = "rcc.envenezuela@gmail.com";
 ```
 
-- [ ] **Step 4: Borra `src/data/copy.ts` y actualiza los imports**
+- [ ] **Step 4: Cambia los imports de la página**
+
+`src/data/copy.ts` **no se borra aquí**: la sección de áreas todavía lo usa y sus
+textos no existen en los módulos nuevos. Se borra en la Task 5, cuando esa
+sección se sustituya por la de zonas. Lo que cambia ahora son los demás
+imports de `src/pages/index.astro`:
+
+Sustituye:
+
+```ts
+import { servicios, orientaciones, areas, recursos, datos } from "../data/copy";
+```
+
+por:
+
+```ts
+import { datos, servicios } from "../data/red";
+import { orientaciones, recursos } from "../data/publicacion";
+import { areas } from "../data/copy";
+```
+
+`areas` sigue viniendo del módulo viejo a propósito: la sección `#areas` se
+sustituye en la Task 5 y hasta entonces necesita los textos que ya tiene. Por
+eso **ningún commit de este plan deja el build roto**.
+
+> El lema todavía no entra: `src/data/lema.ts` se crea en el paso 2 de esta
+> tarea, pero el h1 del hero sigue escrito a mano hasta la Task 3. No es un
+> problema: el h1 dice exactamente lo mismo que el módulo.
 
 Run: `cd /Users/august/Dev/personal/RCC/rccrnv-web && grep -rn "data/copy" src/`
-Expected: una coincidencia, en `src/pages/index.astro`.
-
-Borra el módulo viejo: `rm src/data/copy.ts`.
-
-Deja los imports apuntando a los módulos nuevos **más adelante en esta misma tarea**: el archivo `index.astro` todavía importa de `../data/copy`, así que el build se rompe hasta la Task 3. Continúa con la Task 3 sin commitear entre medias.
+Expected: una coincidencia, en `src/pages/index.astro` (el import de `areas`).
 
 - [ ] **Step 5: Quita las tres frases con «24 estados»**
 
@@ -520,10 +543,12 @@ git commit -m "Datos: la organización de la red, el lema del ciclo y los canale
 
 - [ ] **Step 1: Cambia los imports de `src/pages/index.astro`**
 
-Sustituye:
+El lema pasa a leerse del módulo. Sustituye:
 
 ```ts
-import { servicios, orientaciones, areas, recursos, datos } from "../data/copy";
+import { datos, servicios } from "../data/red";
+import { orientaciones, recursos } from "../data/publicacion";
+import { areas } from "../data/copy";
 ```
 
 por:
@@ -532,9 +557,12 @@ por:
 import { datos, servicios } from "../data/red";
 import { lema } from "../data/lema";
 import { orientaciones, recursos } from "../data/publicacion";
+import { areas } from "../data/copy";
 ```
 
-> `zonas`, `areas` y `estructura` no se importan todavía: llegan en las tareas 4 y 5, con las secciones que los usan. Importarlos aquí dejaría tres nombres sin usar en el archivo.
+> `areas` sigue viniendo de `../data/copy`: la sección de áreas no se sustituye
+> hasta la Task 5. `zonas`, `estructura` y `areas` del módulo nuevo llegan en las
+> tareas 4 y 5, con las secciones que las usan.
 
 - [ ] **Step 2: El título y las dos descripciones**
 
@@ -835,11 +863,15 @@ git commit -m "Sección: cómo está organizada la red, con la cadena de niveles
 
 - [ ] **Step 1: Cambia la sección de áreas por la de zonas**
 
-Primero, en `src/pages/index.astro`, amplía el import de `../data/red`:
+Primero, en `src/pages/index.astro`, amplía el import de `../data/red` y
+retira el de `../data/copy`:
 
 ```ts
 import { datos, servicios, estructura, areas, zonas } from "../data/red";
 ```
+
+(la línea `import { areas } from "../data/copy";` desaparece: a partir de aquí
+las áreas son las catorce del módulo nuevo).
 
 Después, sustituye el bloque completo de la sección de áreas
 (`<section class="section" id="areas" ...> … </section>`) por:
@@ -942,7 +974,7 @@ Sustituye el bloque de estilos `.areas { … }`, `.area { … }`, `.area__n { �
 > 639px) se van con el bloque viejo: bórralas, o el navegador seguirá aplicando
 > una rejilla de tres columnas a la banda de las catorce áreas.
 
-- [ ] **Step 3: Arregla los enlaces que apuntaban a `#areas` y pon el nav de cuatro entradas**
+- [ ] **Step 3: Arregla los enlaces que apuntaban a `#areas` y borra el módulo viejo**
 
 Run: `cd /Users/august/Dev/personal/RCC/rccrnv-web && grep -rn "#areas" src/`
 Expected: coincidencias en `src/components/SiteHeader.astro` y en
@@ -962,6 +994,18 @@ En `src/components/SiteHeader.astro`, sustituye el `links` por defecto:
 En el footer, el enlace «Áreas de servicio» pasa a llamarse «Zonas» y a
 apuntar a `#zonas` (la columna «La red» se reescribe entera en la Task 6).
 
+Ahora que la sección de áreas ya no existe, el módulo viejo se va:
+
+```bash
+cd /Users/august/Dev/personal/RCC/rccrnv-web
+rm src/data/copy.ts
+```
+
+Y nada lo importa ya:
+
+Run: `cd /Users/august/Dev/personal/RCC/rccrnv-web && grep -rn "data/copy" src/`
+Expected: sin coincidencias.
+
 - [ ] **Step 4: Compueba y construye**
 
 Run: `cd /Users/august/Dev/personal/RCC/rccrnv-web && node tools/check-datos.mjs`
@@ -979,7 +1023,7 @@ Expected: `"findings": []`.
 
 ```bash
 cd /Users/august/Dev/personal/RCC/rccrnv-web
-git add src/pages/index.astro src/components/SiteHeader.astro src/components/SiteFooter.astro
+git add src/data src/pages/index.astro src/components/SiteHeader.astro src/components/SiteFooter.astro
 git commit -m "Sección: las cinco zonas de la red, en lugar de las áreas del sitio viejo"
 ```
 

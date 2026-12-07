@@ -28,3 +28,6 @@ yarn-error.log*
 
 # caché de npm en el workspace (el sandbox no deja escribir en ~/.npm)
 .npm-cache/
+
+# espacio de trabajo de superpowers (ledger, briefs, reports)
+.superpowers/
