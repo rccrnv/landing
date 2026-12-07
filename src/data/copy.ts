@@ -125,7 +125,6 @@ export const recursos = [
 /** Los hechos de la red, al pie del hero. Todos verificados. */
 export const datos = [
   { etiqueta: "Estados", valor: "24" },
-  { etiqueta: "Servicios nacionales", valor: "4" },
   { etiqueta: "Áreas de servicio", valor: "6" },
   { etiqueta: "Orientaciones pastorales", valor: "5" },
 ];

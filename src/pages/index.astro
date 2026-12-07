@@ -31,16 +31,31 @@ import { servicios, orientaciones, areas, recursos, datos } from "../data/copy";
 
   <main id="top">
     <!-- ═══ HERO ═══
-         Editorial: el titular enorme llena la pantalla y el pie lleva el dato,
-         las acciones y los hechos de la red. Sin fotografía: el tipo es la
-         imagen. El hero ocupa la primera pantalla y solo la primera. -->
+         Editorial: la premisa y el logo oficial firman la esquina superior,
+         el lema nacional es el titular y el pie lleva la frase, las acciones y
+         los hechos de la red. Sin fotografía: el tipo es la imagen. El hero
+         ocupa la primera pantalla y solo la primera. -->
     <section class="hero hero--editorial" data-enter aria-labelledby="hero-h">
       <div class="wrap">
         <div class="hero-text hero__in">
-          <p class="hero__kicker">
-            Renovación Carismática · Red Nacional Venezuela
-          </p>
-          <h1 id="hero-h">Grupos de oración <br class="br-ancho" />en los 24 estados</h1>
+          <div class="hero__topa">
+            <p class="hero__kicker">
+              Renovación Carismática Católica · Red Nacional Venezuela
+            </p>
+            <img
+              class="hero__logo"
+              src="/brand/logo-isotipo.png"
+              alt=""
+              width="1600"
+              height="1246"
+              loading="eager"
+            />
+          </div>
+
+          <h1 id="hero-h" class="hero__lema">
+            «Glorifica al Señor Jerusalén, a tu Dios alaba, oh Sión»
+          </h1>
+          <p class="hero__cita">(Sal 147,12)</p>
 
           <div class="grid hero__foot">
             <div class="span-6">
@@ -200,28 +215,52 @@ import { servicios, orientaciones, areas, recursos, datos } from "../data/copy";
 
 <style>
   /* ── Hero ────────────────────────────────────────────────────────────────
-     El titular del hero editorial: dos líneas que llenan la pantalla. El kit
-     usa 156px para su grotesk; Montserrat es más ancha, así que el tamaño
-     baja a 124 para que "Grupos de oración" quepa en una línea. */
+     El lema nacional es el titular. Es un texto largo, así que la escala baja
+     respecto al titular corto: cabe en tres líneas a lo ancho de la pantalla y
+     la firma (premisa + logo) ocupa la esquina superior. */
   :root {
-    --ly-h1-rcc: clamp(40px, 8vw + 4px, 124px);
+    --ly-h1-rcc: clamp(34px, 4.6vw + 22px, 88px);
   }
   .hero--editorial h1 {
     font-size: var(--ly-h1-rcc);
-    letter-spacing: -0.035em;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+    margin-block: auto;
+    /* El lema se parte por palabras, nunca con guion: "Jerusalén" no se
+       escribe "Jerusa-lén". */
+    hyphens: none;
+    -webkit-hyphens: none;
+  }
+  /* La esquina superior: la premisa a la izquierda, el logo oficial a la
+     derecha, grande y con sombra. El logo no lleva texto alternativo: el
+     nombre de la organización ya está escrito al lado. */
+  .hero__topa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-6);
+  }
+  .hero__logo {
+    flex: none;
+    width: clamp(72px, 8.4vw, 128px);
+    height: auto;
+    filter: drop-shadow(0 14px 26px rgb(0 0 0 / 0.22));
   }
   /* La premisa (el nombre completo de la red) sube de peso visual: es la
-     primera línea que se lee y sustituye al logo como firma del bloque. */
+     primera línea que se lee y firma el bloque. */
   .hero--editorial .hero__kicker {
     font-size: clamp(17px, 1.1vw + 11px, 24px);
     font-weight: 500;
     color: var(--ink);
     line-height: 1.4;
   }
-  /* El salto de línea del titular solo existe en las pantallas anchas: en
-     teléfono el texto fluye solo y el titular baja a tres líneas. */
-  .br-ancho {
-    display: inline;
+  /* La cita del salmo, debajo del lema: va en el acento y en el color de la
+     marca, como los números de los bloques. */
+  .hero__cita {
+    font-size: var(--t-small);
+    font-weight: 500;
+    color: var(--action);
+    margin-top: var(--s-3);
   }
   /* Los hechos van en columna (etiqueta a la izquierda, valor a la derecha,
      con filete entre fila y fila), al pie del hero junto a las acciones. */
@@ -229,13 +268,15 @@ import { servicios, orientaciones, areas, recursos, datos } from "../data/copy";
     margin-top: 0;
   }
   @media (max-width: 639px) {
-    /* En teléfono el titular deja de partirse en dos líneas: el texto fluye
-       y ocupa tres, que es el máximo que admite el kit. */
+    /* En teléfono el lema baja a tres líneas justas y el logo se encoge. */
     .hero--editorial h1 {
-      font-size: clamp(32px, 10vw, 44px);
+      font-size: clamp(30px, 8.4vw, 34px);
     }
-    .br-ancho {
-      display: none;
+    .hero__topa {
+      align-items: flex-start;
+    }
+    .hero__logo {
+      width: clamp(56px, 18vw, 76px);
     }
     .hero__foot .hero__facts--col {
       margin-top: var(--s-7);

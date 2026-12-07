@@ -17,8 +17,10 @@ concreta con su motivo. Si una regla y el código se contradicen, el código est
   5/12/26 23:40)
   <!-- 2026-12-05: feedback de Esther sobre el tricolor -->
   En la práctica: `--marca-azul` es el acento (botón principal, enlaces, foco);
-  `--marca-amarillo` y `--marca-rojo` solo como marcas diminutas — la fila de tres
-  cuadrados del hero. Nunca como fondo de sección, nunca como bloque de texto.
+  `--marca-amarillo` y `--marca-rojo` solo dentro del logo oficial. Nunca como
+  fondo de sección, nunca como bloque de texto.
+  <!-- 2026-12-07: fuera los tres cuadrados del tricolor de la premisa del hero;
+       el único tricolor que queda en la interfaz es el del logo oficial -->
 
 - **El amarillo de marca nunca es texto sobre blanco.** Contraste 1.4:1.
   Solo funciona sobre azul de marca (8.1:1) o como marca gráfica.
@@ -30,6 +32,15 @@ concreta con su motivo. Si una regla y el código se contradicen, el código est
   Por qué: "Uso de fondo o diseño que complique la legibilidad" y "Agregar texto al
   diseño establecido" están prohibidos por el manual (pág. 11).
   <!-- manual de identidad, pág. 11 -->
+
+- **El logo oficial va grande, a la derecha y con sombra.** Es la firma de la
+  organización: en el hero, el isotipo ocupa la esquina superior derecha, al lado de
+  la premisa, con una sombra suave (`drop-shadow`, sin tocar el archivo).
+  Por qué: lo pidió la organización el 7/12/26. La sombra es una excepción
+  consciente a la regla de no separaciones con sombra: se aplica solo al logo, para
+  despegarlo del suelo, y nunca a un bloque de texto ni a un botón.
+  <!-- petición del usuario, 7/12/26: "el logo debe estar al lado de las letras, del
+       lado derecho, en grande, y debe tener sombras" -->
 
 ## Tipografía
 
@@ -56,6 +67,16 @@ concreta con su motivo. Si una regla y el código se contradicen, el código est
   palabra, nunca una barra de color bajo un texto. Como mucho, el color *dentro* de una
   palabra, una vez por página.
   <!-- taste-skill, references/system.md §Type -->
+
+- **El lema no se parte con guion.** El titular del hero va con `hyphens: none`: un
+  salmo se lee por palabras, nunca «Jerusa-lén».
+  <!-- observado al montar el lema del salmo: el kit allows `hyphens: auto` y partía
+       "Jerusalén" a 1024 px -->
+
+- **El nombre oficial lleva «Católica».** La premisa del hero dice
+  «Renovación Carismática Católica · Red Nacional Venezuela». Es el nombre de la
+  organización: no se abrevia ni se moderniza.
+  <!-- 2026-12-07: correção pedida por la organización -->
 
 ## Composición
 
@@ -114,7 +135,8 @@ concreta con su motivo. Si una regla y el código se contradicen, el código est
 
 ## Fotografía
 
-- **El hero es tipográfico.** Sin fotografía: las palabras sobre el suelo plano y los
+- **El hero es tipográfico, con el logo oficial como firma.** Sin fotografía: las
+  palabras sobre el suelo plano, el isotipo en la esquina superior derecha y los
   hechos de la red al pie. La página no tiene imágenes porque la organización todavía
   no tiene fotos propias, y una foto de banco con gente inventada daña la credibilidad
   de una organización real.
@@ -135,6 +157,19 @@ concreta con su motivo. Si una regla y el código se contradicen, el código est
   ningún número de registro, coordenadas o código postal.
   <!-- taste-skill, house rule 9 -->
 
-- **Un h1 dice qué es y para quién, no es un lema.** Los botones son verbo + objeto.
-  Nada de "Learn more", "Descubre", "Explora".
+- **Los servicios no son métricas.** En el pie del hero no se cuenta cuántos servicios
+  tiene la red: los datos que se cuentan son los de alcance (24 estados, 6 áreas de
+  servicio, 5 orientaciones pastorales). El número de servicios ya aparece en la
+  sección que los explica.
+  Por qué: la organización no quiere que el hero se lea como un tablero de métricas.
+  <!-- 2026-12-07: "no coloques el servicio como métricas" -->
+
+- **El h1 es el lema nacional del año.** «Glorifica al Señor Jerusalén, a tu Dios alaba,
+  oh Sión» (Sal 147,12) ocupa el titular del hero, con la cita debajo. Es una
+  excepción consciente a la regla de que el h1 diga qué es y para quién: lo pidió la
+  organización el 7/12/26, y el lema sustituye a la frase descriptiva.
+  <!-- excepción consciente: taste-skill, references/copy.md §Five rules -->
+  <!-- petición del usuario, 7/12/26 -->
+
+- **Los botones son verbo + objeto.** Nada de "Learn more", "Descubre", "Explora".
   <!-- taste-skill, references/copy.md §Five rules -->
